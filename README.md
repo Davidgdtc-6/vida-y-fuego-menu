@@ -50,12 +50,12 @@ reinicia.
 
 ## Tipografía
 
-- **Prata** para el logo, titulares y acentos serif. Es una serif Didone de
-  Google Fonts, muy cercana a la Bochan Serif original, con licencia SIL Open
-  Font License (uso comercial libre). El `size-adjust` de `src/index.css`
-  iguala su tamaño aparente al de Bochan.
+- **Bodoni Moda** para el logo, titulares y acentos serif. Es una Didone de
+  alto contraste, mucho más cercana al logotipo original de la marca. Tiene
+  licencia SIL Open Font License (uso comercial libre) y una itálica real.
+  El `size-adjust` de `src/index.css` ajusta su tamaño aparente al del diseño.
 - **Mulish** para textos, etiquetas y controles. Reemplaza a Museo Sans con
   métricas casi idénticas y también es SIL Open Font License.
 
 Las fuentes están autoalojadas en `public/fonts`. Las licencias están en
-`public/fonts/OFL-Prata.txt` y `public/fonts/OFL-Mulish.txt`.
+`public/fonts/OFL-BodoniModa.txt` y `public/fonts/OFL-Mulish.txt`.
