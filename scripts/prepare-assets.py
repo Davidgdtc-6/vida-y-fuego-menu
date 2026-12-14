@@ -50,7 +50,6 @@ products = {
     # risotto / pastas
     "risotto": v(1),
     "tagliatelle": f(133),
-    "spaghetti": f(78),
     # carnes
     "pechuga": v(38),
     "cordon-bleu": v(66),
@@ -164,6 +163,7 @@ generated_products = {
     "patacones": (generated("patacones"), (100, 900, 2300, 2550)),
     "brownie-con-helado": (generated("brownie-con-helado"), None),
     "milkshake-vainilla": (generated("milkshake-vainilla"), None),
+    "spaghetti": (generated("spaghetti-camarones"), (0, 800, 2000, 2300)),
 }
 for name, (path, box) in generated_products.items():
     if path is None:
