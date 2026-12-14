@@ -96,11 +96,11 @@ export default function Navbar({ route }) {
         >
           <a
             href="#/"
-            className="group flex min-w-0 items-center gap-2.5 rounded-full py-1 pl-1 pr-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta sm:gap-3"
+            className="group flex min-w-0 items-center gap-2 rounded-full py-1 pl-1 pr-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta sm:gap-3"
             aria-label="Vida & Fuego, ir al inicio"
           >
             <span
-              className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-transform duration-500 group-hover:rotate-6 sm:h-10 sm:w-10 ${
+              className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border transition-transform duration-500 group-hover:rotate-6 sm:h-10 sm:w-10 ${
                 isHome
                   ? 'border-cream/25 bg-cream shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]'
                   : 'border-charcoal/10 bg-ivory shadow-[0_2px_12px_rgba(23,22,20,0.12)]'
@@ -111,12 +111,12 @@ export default function Navbar({ route }) {
                 alt=""
                 width={173}
                 height={320}
-                className="h-5 w-auto sm:h-7"
+                className="h-4 w-auto sm:h-7"
               />
             </span>
             <span className="flex min-w-0 flex-col">
               <span
-                className={`truncate font-script text-[1.3rem] leading-none sm:text-[1.7rem] ${
+                className={`truncate font-script text-[1.15rem] leading-none sm:text-[1.7rem] ${
                   isHome ? 'text-cream' : 'text-terracotta'
                 }`}
               >
