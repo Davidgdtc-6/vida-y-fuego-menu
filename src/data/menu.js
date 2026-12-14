@@ -428,7 +428,8 @@ const products = [
     category: 'entradas',
     description: 'Maduros fritos con queso rallado.',
     price: 4,
-    image: null,
+    image: 'maduro-con-queso',
+    referential: true,
   },
 
   /* ENSALADAS --------------------------------------------------------------- */
@@ -806,7 +807,7 @@ const products = [
     weight: '250 g',
     description: '',
     price: 12,
-    image: null,
+    image: 'matambre',
     options: [garnishGroup()],
   },
   {
@@ -1029,7 +1030,7 @@ const products = [
     category: 'extras',
     description: '',
     price: 3.4,
-    image: 'toston-verde',
+    image: 'patacones',
     referential: true,
   },
   {
@@ -1280,6 +1281,7 @@ const products = [
     subgroup: 'Milkshake',
     price: 4.5,
     image: 'milkshake',
+    referential: true,
     options: [milkGroup()],
   },
   {
@@ -1309,7 +1311,7 @@ const products = [
     category: 'postres',
     description: '',
     price: 4.5,
-    image: 'brownie',
+    image: 'brownie-con-helado',
     referential: true,
   },
   {
@@ -1318,7 +1320,8 @@ const products = [
     category: 'postres',
     description: '',
     price: 4,
-    image: null,
+    image: 'tarta-vasca',
+    referential: true,
   },
   {
     id: 'churros',
@@ -1362,7 +1365,7 @@ const products = [
     ['moscow-mule', 'Moscow mule', 7, 'moscow-mule', false],
     ['paloma', 'Paloma', 6, 'paloma', false],
     ['midori', 'Midori', 6, 'midori', true],
-    ['aperol-spritz', 'Aperol Spritz', 6, 'bar-highball', false],
+    ['aperol-spritz', 'Aperol Spritz', 6, 'aperol', true],
     ['negroni', 'Negroni', 7, 'negroni', true],
     ['espresso-martini', 'Espresso Martini', 7, 'bar-espresso', false],
     ['long-island', 'Long Island', 6, 'long-island', true],
@@ -1667,7 +1670,7 @@ const products = [
     ],
     pendingPresentation: true,
     description: '',
-    image: 'whiskey-johnnie-walker',
+    image: 'whiskey',
     referential: true,
     notes: [PENDING_DATA.whiskeyPresentations.note],
   },
