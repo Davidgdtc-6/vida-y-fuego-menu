@@ -63,8 +63,6 @@ products = {
     "matambre-napolitana": v(34),
     "panceta": f(94),
     "chistorra": f(143),
-    # postres
-    "churros": v(77),
     # bebidas
     "limonada": f(73),
     "cafe": v(91),
@@ -74,8 +72,6 @@ products = {
     "cocktail-vida": f(139),
     "cocktail-fuego": f(136),
     "sangria": f(188),
-    "vino-blanco": v(56),
-    "vino-tinto": v(60),
     "margarita-maracuya": f(54),
     "gin-frutos-rojos": v(79),
     "michelada": v(80),
@@ -101,6 +97,7 @@ referential = {
     "milkshake": ROOT / "assets-src" / "milkshake.jpg",
     "cerveza": ROOT / "assets-src" / "beer.jpg",
     "mojito": ROOT / "assets-src" / "bar" / "mojito.jpg",
+    "aperol": ROOT / "assets-src" / "bar" / "aperol.jpg",
     "negroni": ROOT / "assets-src" / "bar" / "negroni.jpg",
     "cosmopolitan": ROOT / "assets-src" / "bar" / "cosmopolitan.jpg",
     "mojito-maracuya": ROOT / "assets-src" / "bar" / "mojito-maracuya.jpg",
