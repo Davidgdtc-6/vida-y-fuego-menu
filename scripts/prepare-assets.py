@@ -132,6 +132,14 @@ def export(im, name, sizes):
         copy = ImageEnhance.Sharpness(copy).enhance(1.05)
         copy.save(OUT / f"{name}-{size}.webp", "WEBP", quality=82, method=6)
 
+
+def generated(name):
+    for ext in (".png", ".jpg", ".jpeg", ".webp"):
+        path = ROOT / "assets-src" / "generated" / f"{name}{ext}"
+        if path.exists():
+            return path
+    return None
+
 for name, path in products.items():
     im = Image.open(path)
     export(im, name, (1200, 640))
