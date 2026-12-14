@@ -105,7 +105,7 @@ export default function CategoryIndex({ onOpenProduct }) {
 
         <div className="mt-5 flex flex-col gap-3 border-b border-charcoal/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-md font-display text-[0.95rem] italic leading-snug text-charcoal/60 sm:text-[1.05rem]">
-            Elige una categoría para ver su carta.
+            Elige una categoría para ver sus platos.
           </p>
           <p className="max-w-[15rem] font-mono text-[6.5px] uppercase leading-relaxed tracking-[0.1em] text-charcoal/35">
             Precios con IVA. 10% de servicio no incluido.
