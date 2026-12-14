@@ -255,288 +255,9 @@ export default function CartDrawer({ onEditLine }) {
               <ChevronRight size={13} aria-hidden="true" />
             </button>
           </div>
-        ) : stage === 'checkout' ? (
-          <>
-            <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5">
-              <div className="vf-glass-ticket rounded-2xl border border-charcoal/10 px-4 py-3">
-                <div className="flex items-center gap-2">
-                  <span className="grid h-7 w-7 place-items-center rounded-full bg-forest/10 text-forest">
-                    <ShoppingBag size={12} aria-hidden="true" />
-                  </span>
-                  <div className="flex-1">
-                    <span className="block font-sans text-[9px] font-semibold uppercase tracking-[0.14em] text-charcoal">
-                      Tu pedido
-                    </span>
-                    <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.08em] text-charcoal/40">
-                      {cart.count} {cart.count === 1 ? 'producto' : 'productos'} ·{" "}
-                      {formatTotal(cart.subtotal)}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => cart.setView('cart')}
-                    className="font-mono text-[7.5px] uppercase tracking-[0.1em] text-terracotta underline-offset-4 hover:underline"
-                  >
-                    Editar
-                  </button>
-                </div>
-              </div>
-
-              <fieldset className="mt-4">
-                <legend className="font-sans text-[9px] font-semibold uppercase tracking-[0.14em] text-charcoal">
-                  Tipo de entrega
-                </legend>
-                <div className="mt-2 grid gap-2">
-                  <label
-                    className={`vf-glass-field flex cursor-pointer items-center gap-3 rounded-2xl border px-3.5 py-3 transition focus-within:ring-2 focus-within:ring-terracotta/15 ${
-                      !isDelivery
-                        ? 'border-terracotta bg-terracotta/[0.06]'
-                        : 'border-charcoal/10 hover:border-terracotta/30'
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="fulfillment"
-                      value={FULFILLMENT.pickup}
-                      checked={!isDelivery}
-                      onChange={() => {
-                        setFulfillment(FULFILLMENT.pickup)
-                        setErrors((current) => ({ ...current, address: '' }))
-                      }}
-                      className="sr-only"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${
-                        !isDelivery
-                          ? 'bg-terracotta text-cream'
-                          : 'bg-charcoal/[0.05] text-charcoal/45'
-                      }`}
-                    >
-                      <Store size={15} />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-sans text-[9px] font-semibold uppercase tracking-[0.12em] text-charcoal">
-                        Retiro en el restaurante
-                      </span>
-                      <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.08em] text-charcoal/40">
-                        Sin costo adicional
-                      </span>
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border ${
-                        !isDelivery ? 'border-terracotta' : 'border-charcoal/25'
-                      }`}
-                    >
-                      {!isDelivery && <span className="h-2 w-2 rounded-full bg-terracotta" />}
-                    </span>
-                  </label>
-
-                  <label
-                    className={`vf-glass-field flex cursor-pointer items-center gap-3 rounded-2xl border px-3.5 py-3 transition focus-within:ring-2 focus-within:ring-terracotta/15 ${
-                      isDelivery
-                        ? 'border-terracotta bg-terracotta/[0.06]'
-                        : 'border-charcoal/10 hover:border-terracotta/30'
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="fulfillment"
-                      value={FULFILLMENT.delivery}
-                      checked={isDelivery}
-                      onChange={() => setFulfillment(FULFILLMENT.delivery)}
-                      className="sr-only"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${
-                        isDelivery
-                          ? 'bg-terracotta text-cream'
-                          : 'bg-charcoal/[0.05] text-charcoal/45'
-                      }`}
-                    >
-                      <Bike size={15} />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-sans text-[9px] font-semibold uppercase tracking-[0.12em] text-charcoal">
-                        Enviar por delivery
-                      </span>
-                      <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.08em] text-charcoal/40">
-                        Costo base +{formatTotal(DELIVERY_FEE)}
-                      </span>
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border ${
-                        isDelivery ? 'border-terracotta' : 'border-charcoal/25'
-                      }`}
-                    >
-                      {isDelivery && <span className="h-2 w-2 rounded-full bg-terracotta" />}
-                    </span>
-                  </label>
-                </div>
-              </fieldset>
-
-              <form
-                id="checkout-form"
-                onSubmit={handleSubmit}
-                noValidate
-                className="mt-5 space-y-4"
-              >
-                <Field
-                  id="checkout-name"
-                  label="Nombre"
-                  hint="Obligatorio"
-                  error={errors.name}
-                >
-                  <input
-                    ref={nameRef}
-                    id="checkout-name"
-                    name="name"
-                    autoComplete="name"
-                    value={customer.name}
-                    onChange={(event) => {
-                      setCustomer((current) => ({ ...current, name: event.target.value }))
-                      setErrors((current) => ({ ...current, name: '' }))
-                    }}
-                    aria-invalid={Boolean(errors.name)}
-                    aria-describedby={errors.name ? 'checkout-name-error' : undefined}
-                    placeholder="Tu nombre"
-                    className={inputClass}
-                  />
-                </Field>
-
-                <Field
-                  id="checkout-phone"
-                  label="Teléfono de contacto"
-                  hint="Obligatorio"
-                  error={errors.phone}
-                >
-                  <input
-                    ref={phoneRef}
-                    id="checkout-phone"
-                    name="phone"
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    value={customer.phone}
-                    onChange={(event) => {
-                      setCustomer((current) => ({ ...current, phone: event.target.value }))
-                      setErrors((current) => ({ ...current, phone: '' }))
-                    }}
-                    aria-invalid={Boolean(errors.phone)}
-                    aria-describedby={errors.phone ? 'checkout-phone-error' : undefined}
-                    placeholder="09X XXX XXXX"
-                    className={inputClass}
-                  />
-                </Field>
-
-                {isDelivery && (
-                  <Field
-                    id="checkout-address"
-                    label="Dirección exacta"
-                    hint="Obligatorio"
-                    error={errors.address}
-                  >
-                    <div className="relative">
-                      <MapPin
-                        size={13}
-                        className="pointer-events-none absolute left-3.5 top-3.5 text-charcoal/35"
-                        aria-hidden="true"
-                      />
-                      <textarea
-                        ref={addressRef}
-                        id="checkout-address"
-                        name="address"
-                        rows={2}
-                        autoComplete="street-address"
-                        value={customer.address}
-                        onChange={(event) => {
-                          setCustomer((current) => ({
-                            ...current,
-                            address: event.target.value,
-                          }))
-                          setErrors((current) => ({ ...current, address: '' }))
-                        }}
-                        aria-invalid={Boolean(errors.address)}
-                        aria-describedby={errors.address ? 'checkout-address-error' : undefined}
-                        placeholder="Calle, número, sector y referencia exacta"
-                        className="vf-glass-field w-full resize-none rounded-xl border border-charcoal/15 py-3 pl-9 pr-3.5 text-[12px] text-charcoal outline-none transition placeholder:text-charcoal/30 focus:border-terracotta focus:ring-2 focus:ring-terracotta/10"
-                      />
-                    </div>
-                  </Field>
-                )}
-
-                <Field
-                  id="checkout-notes"
-                  label="Observaciones"
-                  hint="Opcional"
-                >
-                  <textarea
-                    id="checkout-notes"
-                    name="notes"
-                    rows={3}
-                    value={customer.notes}
-                    onChange={(event) =>
-                      setCustomer((current) => ({ ...current, notes: event.target.value }))
-                    }
-                    placeholder="Alergias, indicaciones o alguna consulta…"
-                    className="vf-glass-field w-full resize-none rounded-xl border border-charcoal/15 px-3.5 py-3 text-[12px] text-charcoal outline-none transition placeholder:text-charcoal/30 focus:border-terracotta focus:ring-2 focus:ring-terracotta/10"
-                  />
-                </Field>
-              </form>
-
-              <div className="mt-5">
-                <ReceiptTotals
-                  subtotal={cart.subtotal}
-                  deliveryFee={totals.deliveryFee}
-                  total={totals.total}
-                />
-                <p className="mt-2 font-mono text-[7px] uppercase leading-relaxed tracking-[0.06em] text-charcoal/35">
-                  {SITE.priceNotice}
-                </p>
-                {cart.hasPendingPrices && (
-                  <p className="mt-2 flex items-start gap-1.5 font-mono text-[7px] uppercase leading-relaxed tracking-[0.06em] text-terracotta/65">
-                    <AlertCircle size={9} className="mt-0.5 shrink-0" aria-hidden="true" />
-                    Hay opciones con precio por confirmar. No se añaden cargos automáticos.
-                  </p>
-                )}
-              </div>
-
-              <p className="mt-3 text-center font-mono text-[7px] uppercase leading-relaxed tracking-[0.06em] text-charcoal/35">
-                Al enviar se abrirá WhatsApp con el resumen. El pedido se confirma en la
-                conversación.
-              </p>
-            </div>
-
-            <div className="vf-glass-toolbar shrink-0 border-t border-charcoal/10 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:px-5">
-              <div className="mb-2 flex items-end justify-between gap-3">
-                <span className="font-mono text-[7px] uppercase tracking-[0.16em] text-charcoal/40">
-                  Total del pedido
-                </span>
-                <span className="font-mono text-[1.05rem] font-medium leading-none tabular-nums text-terracotta">
-                  {formatTotal(totals.total)}
-                </span>
-              </div>
-              <button
-                type="submit"
-                form="checkout-form"
-                className="relative inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-forest px-6 font-sans text-[9px] font-semibold uppercase tracking-[0.18em] text-cream transition hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-              >
-                <GlassFinish
-                  material="tinted"
-                  pull={false}
-                  optics={{ borderColor: '#ffffff', borderAlpha: 0.22, shadow: 0.65 }}
-                />
-                <MessageCircle size={14} aria-hidden="true" />
-                Enviar pedido por WhatsApp
-              </button>
-            </div>
-          </>
         ) : (
           <>
-            <div className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-5">
+            <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-5">
               {clearing ? (
                 <div className="fade-in flex h-full flex-col items-center justify-center px-4 py-10 text-center">
                   <span className="grid h-14 w-14 place-items-center rounded-full bg-terracotta/10 text-terracotta">
@@ -609,7 +330,7 @@ export default function CartDrawer({ onEditLine }) {
                         <div className="min-w-0 flex-1">
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
-                              <h3 className="font-sans text-[10.5px] font-semibold uppercase leading-snug tracking-[0.06em] text-charcoal">
+                              <h3 className="font-sans text-[11.5px] font-semibold uppercase leading-snug tracking-[0.055em] text-charcoal">
                                 {line.product.name}
                               </h3>
                               {line.product.description && (
@@ -622,7 +343,7 @@ export default function CartDrawer({ onEditLine }) {
                                   {line.summary.join(' · ')}
                                 </p>
                               )}
-                              <p className="mt-1.5 font-mono text-[7px] uppercase tracking-[0.08em] text-charcoal/35">
+                              <p className="mt-1.5 font-mono text-[8px] uppercase tracking-[0.08em] text-charcoal/40">
                                 {line.qty} × {formatTotal(line.unitPrice)}
                               </p>
                               {line.pendingPrice && (
@@ -631,7 +352,7 @@ export default function CartDrawer({ onEditLine }) {
                                 </span>
                               )}
                             </div>
-                            <span className="shrink-0 font-mono text-[11px] tabular-nums text-terracotta">
+                            <span className="shrink-0 font-mono text-[13.5px] font-semibold tabular-nums text-terracotta">
                               {formatTotal(line.lineTotal)}
                             </span>
                           </div>
@@ -679,44 +400,8 @@ export default function CartDrawer({ onEditLine }) {
                     )
                   })}
                 </ul>
-                </>
-              )}
-            </div>
 
-            {!clearing && (
-              <div className="vf-glass-toolbar shrink-0 border-t border-charcoal/10 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3.5 sm:px-5">
-                <ReceiptTotals
-                  subtotal={cart.subtotal}
-                  deliveryFee={totals.deliveryFee}
-                  total={totals.total}
-                />
-
-                <p className="mt-2 font-mono text-[7px] uppercase leading-relaxed tracking-[0.06em] text-charcoal/35">
-                  {SITE.priceNotice}
-                </p>
-
-                {cart.hasPendingPrices && (
-                  <p className="mt-1.5 flex items-start gap-1.5 font-mono text-[7px] uppercase leading-relaxed tracking-[0.06em] text-terracotta/65">
-                    <AlertCircle size={9} className="mt-0.5 shrink-0" aria-hidden="true" />
-                    Tienes opciones con precio por confirmar.
-                  </p>
-                )}
-
-                <button
-                  type="button"
-                  onClick={handleCheckout}
-                  className="relative mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-terracotta px-5 font-sans text-[9px] font-semibold uppercase tracking-[0.18em] text-cream transition hover:bg-terracotta-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-                >
-                  <GlassFinish
-                    material="tinted"
-                    pull={false}
-                    optics={{ borderColor: '#ffffff', borderAlpha: 0.24, shadow: 0.65 }}
-                  />
-                  Continuar con el pedido
-                  <ChevronRight size={13} aria-hidden="true" />
-                </button>
-
-                <div className="mt-1 flex items-center justify-between gap-2">
+                <div className="flex items-center justify-between gap-2 border-b border-charcoal/10 py-3">
                   <button
                     type="button"
                     onClick={cart.closeCart}
@@ -732,10 +417,248 @@ export default function CartDrawer({ onEditLine }) {
                     Vaciar pedido
                   </button>
                 </div>
-              </div>
+
+                <fieldset className="mt-5">
+                  <legend className="font-sans text-[9px] font-semibold uppercase tracking-[0.14em] text-charcoal">
+                    Tipo de entrega
+                  </legend>
+                  <div className="mt-2 grid gap-2">
+                    <label
+                      className={`vf-glass-field flex cursor-pointer items-center gap-3 rounded-2xl border px-3.5 py-3 transition focus-within:ring-2 focus-within:ring-terracotta/15 ${
+                        !isDelivery
+                          ? 'border-terracotta bg-terracotta/[0.06]'
+                          : 'border-charcoal/10 hover:border-terracotta/30'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="fulfillment"
+                        value={FULFILLMENT.pickup}
+                        checked={!isDelivery}
+                        onChange={() => {
+                          setFulfillment(FULFILLMENT.pickup)
+                          setErrors((current) => ({ ...current, address: '' }))
+                        }}
+                        className="sr-only"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${
+                          !isDelivery
+                            ? 'bg-terracotta text-cream'
+                            : 'bg-charcoal/[0.05] text-charcoal/45'
+                        }`}
+                      >
+                        <Store size={15} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-sans text-[9px] font-semibold uppercase tracking-[0.12em] text-charcoal">
+                          Retiro en el restaurante
+                        </span>
+                        <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.08em] text-charcoal/40">
+                          Sin costo adicional
+                        </span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border ${
+                          !isDelivery ? 'border-terracotta' : 'border-charcoal/25'
+                        }`}
+                      >
+                        {!isDelivery && <span className="h-2 w-2 rounded-full bg-terracotta" />}
+                      </span>
+                    </label>
+
+                    <label
+                      className={`vf-glass-field flex cursor-pointer items-center gap-3 rounded-2xl border px-3.5 py-3 transition focus-within:ring-2 focus-within:ring-terracotta/15 ${
+                        isDelivery
+                          ? 'border-terracotta bg-terracotta/[0.06]'
+                          : 'border-charcoal/10 hover:border-terracotta/30'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="fulfillment"
+                        value={FULFILLMENT.delivery}
+                        checked={isDelivery}
+                        onChange={() => setFulfillment(FULFILLMENT.delivery)}
+                        className="sr-only"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${
+                          isDelivery
+                            ? 'bg-terracotta text-cream'
+                            : 'bg-charcoal/[0.05] text-charcoal/45'
+                        }`}
+                      >
+                        <Bike size={15} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-sans text-[9px] font-semibold uppercase tracking-[0.12em] text-charcoal">
+                          Enviar por delivery
+                        </span>
+                        <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.08em] text-charcoal/40">
+                          Costo base +{formatTotal(DELIVERY_FEE)}
+                        </span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border ${
+                          isDelivery ? 'border-terracotta' : 'border-charcoal/25'
+                        }`}
+                      >
+                        {isDelivery && <span className="h-2 w-2 rounded-full bg-terracotta" />}
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <form
+                  id="checkout-form"
+                  onSubmit={handleSubmit}
+                  noValidate
+                  className="mt-5 space-y-4"
+                >
+                  <Field
+                    id="checkout-name"
+                    label="Nombre"
+                    hint="Obligatorio"
+                    error={errors.name}
+                  >
+                    <input
+                      ref={nameRef}
+                      id="checkout-name"
+                      name="name"
+                      autoComplete="name"
+                      value={customer.name}
+                      onChange={(event) => {
+                        setCustomer((current) => ({ ...current, name: event.target.value }))
+                        setErrors((current) => ({ ...current, name: '' }))
+                      }}
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'checkout-name-error' : undefined}
+                      placeholder="Tu nombre"
+                      className={inputClass}
+                    />
+                  </Field>
+
+                  <Field
+                    id="checkout-phone"
+                    label="Teléfono de contacto"
+                    hint="Obligatorio"
+                    error={errors.phone}
+                  >
+                    <input
+                      ref={phoneRef}
+                      id="checkout-phone"
+                      name="phone"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      value={customer.phone}
+                      onChange={(event) => {
+                        setCustomer((current) => ({ ...current, phone: event.target.value }))
+                        setErrors((current) => ({ ...current, phone: '' }))
+                      }}
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? 'checkout-phone-error' : undefined}
+                      placeholder="09X XXX XXXX"
+                      className={inputClass}
+                    />
+                  </Field>
+
+                  {isDelivery && (
+                    <Field
+                      id="checkout-address"
+                      label="Dirección exacta"
+                      hint="Obligatorio"
+                      error={errors.address}
+                    >
+                      <div className="relative">
+                        <MapPin
+                          size={13}
+                          className="pointer-events-none absolute left-3.5 top-3.5 text-charcoal/35"
+                          aria-hidden="true"
+                        />
+                        <textarea
+                          ref={addressRef}
+                          id="checkout-address"
+                          name="address"
+                          rows={2}
+                          autoComplete="street-address"
+                          value={customer.address}
+                          onChange={(event) => {
+                            setCustomer((current) => ({
+                              ...current,
+                              address: event.target.value,
+                            }))
+                            setErrors((current) => ({ ...current, address: '' }))
+                          }}
+                          aria-invalid={Boolean(errors.address)}
+                          aria-describedby={errors.address ? 'checkout-address-error' : undefined}
+                          placeholder="Calle, número, sector y referencia exacta"
+                          className="vf-glass-field w-full resize-none rounded-xl border border-charcoal/15 py-3 pl-9 pr-3.5 text-[12px] text-charcoal outline-none transition placeholder:text-charcoal/30 focus:border-terracotta focus:ring-2 focus:ring-terracotta/10"
+                        />
+                      </div>
+                    </Field>
+                  )}
+
+                  <Field id="checkout-notes" label="Observaciones" hint="Opcional">
+                    <textarea
+                      id="checkout-notes"
+                      name="notes"
+                      rows={3}
+                      value={customer.notes}
+                      onChange={(event) =>
+                        setCustomer((current) => ({ ...current, notes: event.target.value }))
+                      }
+                      placeholder="Alergias, indicaciones o alguna consulta…"
+                      className="vf-glass-field w-full resize-none rounded-xl border border-charcoal/15 px-3.5 py-3 text-[12px] text-charcoal outline-none transition placeholder:text-charcoal/30 focus:border-terracotta focus:ring-2 focus:ring-terracotta/10"
+                    />
+                  </Field>
+                </form>
+
+                <div className="mt-5">
+                  <ReceiptTotals
+                    subtotal={cart.subtotal}
+                    deliveryFee={totals.deliveryFee}
+                    total={totals.total}
+                  />
+                  <p className="mt-2 font-mono text-[7px] uppercase leading-relaxed tracking-[0.06em] text-charcoal/35">
+                    {SITE.priceNotice}
+                  </p>
+                  {cart.hasPendingPrices && (
+                    <p className="mt-2 flex items-start gap-1.5 font-mono text-[7px] uppercase leading-relaxed tracking-[0.06em] text-terracotta/65">
+                      <AlertCircle size={9} className="mt-0.5 shrink-0" aria-hidden="true" />
+                      Hay opciones con precio por confirmar. No se añaden cargos automáticos.
+                    </p>
+                  )}
+                </div>
+
+                <p className="mt-3 text-center font-mono text-[7px] uppercase leading-relaxed tracking-[0.06em] text-charcoal/35">
+                  Al enviar se abrirá WhatsApp con el resumen. El pedido se confirma en la
+                  conversación.
+                </p>
+
+                <button
+                  type="submit"
+                  form="checkout-form"
+                  className="relative mt-2 inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-forest px-6 font-sans text-[9px] font-semibold uppercase tracking-[0.18em] text-cream transition hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                >
+                  <GlassFinish
+                    material="tinted"
+                    pull={false}
+                    optics={{ borderColor: '#ffffff', borderAlpha: 0.22, shadow: 0.65 }}
+                  />
+                  <MessageCircle size={14} aria-hidden="true" />
+                  Enviar pedido por WhatsApp
+                </button>
+              </>
             )}
-          </>
-        )}
+          </div>
+        </>
+      )}
       </div>
     </div>,
     document.body,
