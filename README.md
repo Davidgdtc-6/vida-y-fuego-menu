@@ -38,8 +38,10 @@ El sitio se publica en GitHub Pages:
 
 **https://davidgdtc-6.github.io/vida-y-fuego-menu/**
 
-Cada `push` a `main` lanza el workflow `.github/workflows/pages.yml`, que
-instala dependencias, compila `dist/` y despliega la web.
+Cada vez que el auto-sync detecta cambios, compila `dist/`, hace push a `main`
+y publica el resultado en la rama `gh-pages`, que es la que sirve GitHub Pages.
+Se mantiene un único commit en `gh-pages` (push forzado) para no acumular el
+peso de las imágenes en el historial.
 
 Para una revisión rápida también existe el agente `com.vidayfuego.tunnel`, que
 sirve `dist/` en el puerto 4174 y abre un túnel temporal. La URL vigente se
