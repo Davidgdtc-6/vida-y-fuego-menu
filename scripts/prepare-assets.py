@@ -142,6 +142,39 @@ for name, path in products.items():
     export(im, name, (1200, 640))
     print("product", name, im.size)
 
+# Product-specific crops: keep the serve, remove distracting props.
+# - Matambre uses a real restaurant grill photo (the cut is not in the folders).
+# - The wine cards must show the glass, not the steak/shrimp on the table.
+# - Churros comes from the desserts page of the printed menu.
+product_crops = {
+    "matambre": (v(61), (0, 1900, 4000, 4900)),
+    "vino-tinto": (v(60), (200, 100, 3500, 2575)),
+    "vino-blanco": (v(56), (0, 300, 3600, 3000)),
+    "churros": (MENU / "menu_vida-açai_page-0016.jpg", (460, 1480, 2110, 2700)),
+}
+for name, (path, box) in product_crops.items():
+    im = Image.open(path)
+    export(im.crop(box), name, (1200, 640))
+    print("product crop", name, box)
+
+# Referential photography for dishes that do not have a source photo.
+generated_products = {
+    "maduro-con-queso": (generated("maduro-con-queso"), (288, 0, 4896, 3456)),
+    "tarta-vasca": (generated("tarta-vasca"), (0, 2100, 4000, 5100)),
+    "patacones": (generated("patacones"), (100, 900, 2300, 2550)),
+    "brownie-con-helado": (generated("brownie-con-helado"), None),
+    "milkshake-vainilla": (generated("milkshake-vainilla"), None),
+}
+for name, (path, box) in generated_products.items():
+    if path is None:
+        print("MISSING generated", name)
+        continue
+    im = Image.open(path)
+    if box:
+        im = im.crop(box)
+    export(im, name, (1200, 640))
+    print("generated product", name, im.size)
+
 for name, path in referential.items():
     if path.exists():
         im = Image.open(path)
