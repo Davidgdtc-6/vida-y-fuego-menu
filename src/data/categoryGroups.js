@@ -1,0 +1,36 @@
+export const CATEGORY_GROUPS = [
+  {
+    id: 'cocina',
+    label: 'De la cocina',
+    note: 'Entradas, platos al centro y cortes a la parrilla.',
+    ids: [
+      'entradas',
+      'ensaladas',
+      'bowl',
+      'compartir',
+      'burgers',
+      'risotto',
+      'pastas',
+      'carnes',
+      'extras',
+      'bebidas',
+      'postres',
+    ],
+  },
+  {
+    id: 'bar',
+    label: 'Del bar',
+    note: 'Cócteles, vinos y todo lo que acompaña la noche.',
+    ids: [
+      'bar',
+      'cocteles',
+      'sangrias',
+      'vinos',
+      'cervezas',
+      'micheladas',
+      'shots',
+      'tequilas',
+      'whiskeys',
+    ],
+  },
+]

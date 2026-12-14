@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.env
+.env.*
+
+# Archivos fuente pesados que no forman parte del sitio compilado
+/FOTOS/
+/fotos menu/
+/V&F Menu/
+/menu_vida-açai.pdf
+/MANUAL DE MARCA VIDA Y FUEGO.pdf
+/dist-relative/
