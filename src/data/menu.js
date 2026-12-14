@@ -684,6 +684,7 @@ const products = [
     description: 'En salsa Pomodoro con chiles y queso parmesano.',
     price: 12,
     image: 'spaghetti',
+    referential: true,
   },
 
   /* CARNES ------------------------------------------------------------------ */
