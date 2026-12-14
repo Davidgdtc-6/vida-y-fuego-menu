@@ -104,9 +104,8 @@ export default function CategoryIndex({ onOpenProduct }) {
         </div>
 
         <div className="mt-5 flex flex-col gap-3 border-b border-charcoal/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
-          <p className="max-w-xl font-display text-[1.3rem] font-light italic leading-snug text-charcoal/70 sm:text-[1.5rem]">
-            Toca una categoría para abrir su carta. Cocina a la parrilla, platos para compartir y
-            bar, cada uno en su propia ventana.
+          <p className="max-w-md font-display text-[0.95rem] italic leading-snug text-charcoal/60 sm:text-[1.05rem]">
+            Elige una categoría para ver su carta.
           </p>
           <p className="max-w-[15rem] font-mono text-[6.5px] uppercase leading-relaxed tracking-[0.1em] text-charcoal/35">
             Precios con IVA. 10% de servicio no incluido.

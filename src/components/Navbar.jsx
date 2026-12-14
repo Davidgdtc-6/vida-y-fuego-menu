@@ -100,7 +100,7 @@ export default function Navbar({ route }) {
             aria-label="Vida & Fuego, ir al inicio"
           >
             <span
-              className={`hidden h-10 w-10 shrink-0 place-items-center rounded-full border transition-transform duration-500 group-hover:rotate-6 sm:grid ${
+              className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-transform duration-500 group-hover:rotate-6 sm:h-10 sm:w-10 ${
                 isHome
                   ? 'border-cream/25 bg-cream shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]'
                   : 'border-charcoal/10 bg-ivory shadow-[0_2px_12px_rgba(23,22,20,0.12)]'
@@ -111,12 +111,12 @@ export default function Navbar({ route }) {
                 alt=""
                 width={173}
                 height={320}
-                className="h-7 w-auto"
+                className="h-5 w-auto sm:h-7"
               />
             </span>
             <span className="flex min-w-0 flex-col">
               <span
-                className={`truncate font-script text-[1.35rem] leading-none sm:text-[1.65rem] ${
+                className={`truncate font-script text-[1.3rem] leading-none sm:text-[1.7rem] ${
                   isHome ? 'text-cream' : 'text-terracotta'
                 }`}
               >

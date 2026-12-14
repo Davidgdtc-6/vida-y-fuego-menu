@@ -15,9 +15,9 @@ export default {
         gold: '#C6A66A',
       },
       fontFamily: {
-        display: ['"Prata"', 'Georgia', 'serif'],
+        display: ['"Bodoni Moda"', 'Georgia', 'serif'],
         sans: ['"Mulish"', 'system-ui', 'sans-serif'],
-        script: ['"Prata"', 'Georgia', 'serif'],
+        script: ['"Bodoni Moda"', 'Georgia', 'serif'],
         mono: ['"Mulish"', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
