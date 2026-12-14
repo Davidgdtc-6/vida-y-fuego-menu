@@ -37,11 +37,11 @@ function Price({ product, className = '' }) {
   const hasChoices = product.priceOptions?.length > 1 || product.variants?.length > 1
   return (
     <div className={`min-w-0 ${className}`}>
-      <span className="block whitespace-nowrap font-mono text-[11.5px] font-medium tracking-tight text-terracotta">
+      <span className="block whitespace-nowrap font-mono text-[14px] font-semibold tracking-tight text-terracotta">
         {priceLabel}
       </span>
       {hasChoices && (
-        <span className="mt-0.5 block font-mono text-[6px] uppercase tracking-[0.08em] text-charcoal/35">
+        <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.08em] text-charcoal/35">
           Elige opción
         </span>
       )}
@@ -91,7 +91,7 @@ function Tile({ product, onOpen, onConfigure, className = '' }) {
         <button
           type="button"
           onClick={() => onOpen(product)}
-          className="line-clamp-2 text-left font-sans text-[9.5px] font-semibold uppercase leading-[1.35] tracking-[0.055em] text-charcoal transition-colors hover:text-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+          className="line-clamp-2 text-left font-sans text-[11.5px] font-semibold uppercase leading-[1.3] tracking-[0.05em] text-charcoal transition-colors hover:text-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
         >
           {product.name}
         </button>
@@ -104,11 +104,11 @@ function Tile({ product, onOpen, onConfigure, className = '' }) {
 
         <div className="mt-auto flex flex-wrap items-end justify-between gap-x-1 gap-y-1 pt-1.5">
           <div className="min-w-0">
-            <span className="block whitespace-nowrap font-mono text-[10.5px] font-medium tracking-tight text-terracotta">
+            <span className="block whitespace-nowrap font-mono text-[13.5px] font-semibold tracking-tight text-terracotta">
               {priceLabel}
             </span>
             {(product.priceOptions?.length > 1 || product.variants?.length > 1) && (
-              <span className="block font-mono text-[5.5px] uppercase tracking-[0.06em] text-charcoal/35">
+              <span className="block font-mono text-[6.5px] uppercase tracking-[0.06em] text-charcoal/35">
                 Según opción
               </span>
             )}
@@ -200,7 +200,7 @@ export default function ProductCard({
         <button
           type="button"
           onClick={() => onOpen(product)}
-          className="line-clamp-2 min-h-[1.9rem] text-left font-sans text-[10px] font-semibold uppercase leading-[1.35] tracking-[0.06em] text-charcoal transition-colors hover:text-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+          className="line-clamp-2 min-h-[2.2rem] text-left font-sans text-[11.5px] font-semibold uppercase leading-[1.3] tracking-[0.055em] text-charcoal transition-colors hover:text-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
         >
           {product.name}
         </button>
