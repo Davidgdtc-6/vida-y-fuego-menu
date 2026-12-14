@@ -2,7 +2,6 @@ import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
   AlertCircle,
-  ArrowLeft,
   Bike,
   ChevronRight,
   MapPin,
@@ -129,7 +128,6 @@ export default function CartDrawer({ onEditLine }) {
 
   if (!cart.isOpen) return null
 
-  const stage = cart.view === 'checkout' ? 'checkout' : 'cart'
   const isEmpty = cart.lines.length === 0
   const isDelivery = fulfillment === FULFILLMENT.delivery
   const totals = getOrderTotals(cart.subtotal, fulfillment)
@@ -150,11 +148,6 @@ export default function CartDrawer({ onEditLine }) {
     cart.setView('cart')
     setClearing(false)
     pushToast('Pedido vaciado', { tone: 'remove' })
-  }
-
-  const handleCheckout = () => {
-    if (isEmpty) return
-    cart.setView('checkout')
   }
 
   const handleSubmit = (event) => {
@@ -200,8 +193,6 @@ export default function CartDrawer({ onEditLine }) {
     pushToast('Pedido enviado a WhatsApp. Revisa la conversación.', { tone: 'success' })
   }
 
-  const headerTitle = stage === 'checkout' ? 'Confirmar pedido' : 'Tu pedido'
-
   return createPortal(
     <div className="fixed inset-0 z-[100] flex justify-end">
       <div
@@ -218,21 +209,11 @@ export default function CartDrawer({ onEditLine }) {
         className="vf-glass-drawer drawer-in relative flex h-full w-full flex-col border-l border-charcoal/10 sm:max-w-[28rem]"
       >
         <header className="vf-glass-toolbar flex shrink-0 items-center gap-3 border-b border-charcoal/10 px-4 pb-3.5 pt-[max(1rem,env(safe-area-inset-top))] sm:px-5">
-          {stage === 'checkout' && (
-            <button
-              type="button"
-              onClick={() => cart.setView('cart')}
-              className="vf-glass-chip grid h-9 w-9 place-items-center rounded-full border text-charcoal/70 transition hover:border-terracotta/30 hover:text-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
-              aria-label="Volver al pedido"
-            >
-              <ArrowLeft size={15} aria-hidden="true" />
-            </button>
-          )}
           <div className="flex min-w-0 flex-1 items-baseline gap-2">
             <h2 id="cart-title" className="font-script text-[2.1rem] leading-none text-terracotta">
-              {headerTitle}
+              Tu pedido
             </h2>
-            {stage === 'cart' && !isEmpty && (
+            {!isEmpty && (
               <span className="rounded-full bg-terracotta/10 px-2 py-0.5 font-mono text-[8px] tabular-nums text-terracotta">
                 {cart.count}
               </span>

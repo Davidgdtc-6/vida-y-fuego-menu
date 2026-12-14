@@ -42,7 +42,7 @@ function MenuRow({ product, onOpen, onConfigure }) {
           <button
             type="button"
             onClick={() => onOpen(product)}
-            className="text-left font-sans text-[11px] font-semibold uppercase leading-snug tracking-[0.07em] text-charcoal transition-colors hover:text-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            className="text-left font-sans text-[12px] font-semibold uppercase leading-snug tracking-[0.065em] text-charcoal transition-colors hover:text-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
             {product.name}
           </button>
@@ -60,7 +60,7 @@ function MenuRow({ product, onOpen, onConfigure }) {
       </div>
 
       <div className="flex shrink-0 items-center gap-3">
-        <span className="whitespace-nowrap font-mono text-[12px] tracking-tight text-terracotta">
+        <span className="whitespace-nowrap font-mono text-[14px] font-semibold tracking-tight text-terracotta">
           {describeCardPrice(product)}
         </span>
         <AddToOrder product={product} onConfigure={onConfigure} compact className="shrink-0" />

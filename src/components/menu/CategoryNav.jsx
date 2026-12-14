@@ -181,7 +181,7 @@ export default function CategoryNav({ onOpenProduct }) {
                             {product.name.charAt(0)}
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-charcoal">
+                            <span className="block truncate font-sans text-[12px] font-semibold uppercase tracking-[0.075em] text-charcoal">
                               {product.name}
                             </span>
                             <span className="mt-0.5 block font-mono text-[8px] uppercase tracking-[0.12em] text-charcoal/40">
@@ -189,7 +189,7 @@ export default function CategoryNav({ onOpenProduct }) {
                               {product.subgroup ? ` · ${product.subgroup}` : ''}
                             </span>
                           </span>
-                          <span className="shrink-0 font-mono text-[10px] text-terracotta">
+                          <span className="shrink-0 font-mono text-[12.5px] font-semibold text-terracotta">
                             {describeCardPrice(product)}
                           </span>
                           <ChevronRight
