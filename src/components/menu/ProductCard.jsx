@@ -19,7 +19,7 @@ function TypographicPanel({ product, portrait = false }) {
       >
         {initial}
       </span>
-      <div className="absolute left-3 top-3 flex items-center gap-1.5 font-mono text-[6.5px] uppercase tracking-[0.2em] text-cream/60">
+      <div className="absolute left-3 top-3 flex items-center gap-1.5 font-mono text-[7.5px] uppercase tracking-[0.2em] text-cream/60">
         <Flame size={9} strokeWidth={1.5} aria-hidden="true" /> De la casa
       </div>
       <div className="absolute bottom-3 left-3 right-3">
@@ -97,7 +97,7 @@ function Tile({ product, onOpen, onConfigure, className = '' }) {
         </button>
 
         {meta && (
-          <span className="mt-0.5 truncate font-mono text-[6.5px] uppercase tracking-[0.1em] text-charcoal/35">
+          <span className="mt-0.5 truncate font-mono text-[7.5px] uppercase tracking-[0.1em] text-charcoal/35">
             {meta}
           </span>
         )}
@@ -108,7 +108,7 @@ function Tile({ product, onOpen, onConfigure, className = '' }) {
               {priceLabel}
             </span>
             {(product.priceOptions?.length > 1 || product.variants?.length > 1) && (
-              <span className="block font-mono text-[6.5px] uppercase tracking-[0.06em] text-charcoal/35">
+              <span className="block font-mono text-[7px] uppercase tracking-[0.06em] text-charcoal/35">
                 Según opción
               </span>
             )}
@@ -184,13 +184,13 @@ export default function ProductCard({
         )}
 
         {meta && (
-          <span className="vf-glass-chip-dark absolute bottom-2 left-2 z-10 max-w-[calc(100%-1rem)] truncate rounded-full px-2 py-0.5 font-mono text-[6.5px] uppercase tracking-[0.1em] text-cream/90">
+          <span className="vf-glass-chip-dark absolute bottom-2 left-2 z-10 max-w-[calc(100%-1rem)] truncate rounded-full px-2 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.1em] text-cream/90">
             {meta}
           </span>
         )}
 
         {product.available === false && (
-          <span className="absolute right-2 top-2 z-10 rounded-full bg-charcoal/80 px-2 py-0.5 font-mono text-[6.5px] uppercase tracking-[0.1em] text-cream">
+          <span className="absolute right-2 top-2 z-10 rounded-full bg-charcoal/80 px-2 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.1em] text-cream">
             No disponible
           </span>
         )}

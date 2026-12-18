@@ -15,10 +15,10 @@ function CategoryTile({ category, index }) {
       className="vf-glass-card group relative flex min-h-[10.75rem] flex-col overflow-hidden rounded-[1.4rem] border p-3.5 text-charcoal transition-all duration-300 hover:-translate-y-0.5 hover:border-terracotta/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta active:scale-[0.99] sm:min-h-[12.5rem] sm:rounded-[1.6rem] sm:p-4"
     >
       <div className="relative z-10 flex items-start justify-between gap-2">
-        <span className="font-mono text-[8px] tabular-nums tracking-[0.12em] text-charcoal/30">
+        <span className="font-mono text-[9px] tabular-nums tracking-[0.12em] text-charcoal/30">
           {String(index + 1).padStart(2, '0')}
         </span>
-        <span className="line-clamp-1 max-w-[72%] text-right font-mono text-[6px] uppercase tracking-[0.08em] text-terracotta/45 sm:text-[6.5px] sm:tracking-[0.12em]">
+        <span className="line-clamp-1 max-w-[72%] text-right font-mono text-[7.5px] uppercase tracking-[0.08em] text-terracotta/45 sm:text-[8px] sm:tracking-[0.12em]">
           {category.kicker}
         </span>
       </div>
@@ -35,11 +35,11 @@ function CategoryTile({ category, index }) {
       </div>
 
       <div className="relative z-10 mt-auto">
-        <h3 className="font-display text-[1.2rem] font-light leading-[1] tracking-[-0.01em] text-charcoal sm:text-[1.45rem]">
+        <h3 className="font-display text-[1.3rem] font-light leading-[1] tracking-[-0.01em] text-charcoal sm:text-[1.55rem]">
           {category.name}
         </h3>
         <div className="mt-2 flex items-center justify-between gap-2">
-          <span className="font-mono text-[6.5px] uppercase tracking-[0.13em] text-charcoal/40 sm:text-[7px]">
+          <span className="font-mono text-[8.5px] uppercase tracking-[0.13em] text-charcoal/40 sm:text-[9px]">
             {count} {count === 1 ? 'plato' : 'platos'}
           </span>
           <span className="vf-glass-chip grid h-7 w-7 place-items-center rounded-full border text-terracotta transition-colors duration-300 group-hover:border-terracotta group-hover:bg-terracotta group-hover:text-cream">
@@ -75,18 +75,18 @@ export default function CategoryIndex({ onOpenProduct }) {
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-8">
         <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[7px] uppercase tracking-[0.18em] text-charcoal/35">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.18em] text-charcoal/35">
             <Flame size={10} className="text-terracotta/60" aria-hidden="true" />
             Menú interactivo · {CATEGORIES.length} categorías
           </span>
-          <span className="font-mono text-[7px] uppercase tracking-[0.16em] text-charcoal/30">
+          <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-charcoal/30">
             Toca una categoría
           </span>
         </div>
 
         <div className="mt-6 flex items-end justify-between gap-4 sm:mt-8">
           <div className="min-w-0">
-            <span className="font-mono text-[8.5px] uppercase tracking-[0.26em] text-terracotta/65">
+            <span className="font-mono text-[9.5px] uppercase tracking-[0.26em] text-terracotta/65">
               Elige por dónde empezar
             </span>
             <h1
@@ -107,7 +107,7 @@ export default function CategoryIndex({ onOpenProduct }) {
           <p className="max-w-md font-display text-[0.95rem] italic leading-snug text-charcoal/60 sm:text-[1.05rem]">
             Elige una categoría para ver sus platos.
           </p>
-          <p className="max-w-[15rem] font-mono text-[6.5px] uppercase leading-relaxed tracking-[0.1em] text-charcoal/35">
+          <p className="max-w-[15rem] font-mono text-[7.5px] uppercase leading-relaxed tracking-[0.1em] text-charcoal/35">
             Precios con IVA. 10% de servicio no incluido.
           </p>
         </div>
@@ -123,11 +123,11 @@ export default function CategoryIndex({ onOpenProduct }) {
                   >
                     {group.label}
                   </h2>
-                  <p className="mt-1 font-mono text-[6.5px] uppercase tracking-[0.14em] text-charcoal/35">
+                  <p className="mt-1 font-mono text-[7.5px] uppercase tracking-[0.14em] text-charcoal/35">
                     {group.note}
                   </p>
                 </div>
-                <span className="shrink-0 font-mono text-[7.5px] tabular-nums text-charcoal/30">
+                <span className="shrink-0 font-mono text-[8.5px] tabular-nums text-charcoal/30">
                   {String(group.categories.length).padStart(2, '0')}
                 </span>
               </div>

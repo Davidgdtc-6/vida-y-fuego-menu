@@ -181,7 +181,7 @@ export default function MenuSearch({
                       ¿Qué se te antoja hoy?
                     </p>
                     <div className="mt-4">
-                      <span className="font-mono text-[7px] uppercase tracking-[0.2em] text-terracotta/65">
+                      <span className="font-mono text-[7.5px] uppercase tracking-[0.2em] text-terracotta/65">
                         Ir directo a una categoría
                       </span>
                       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -214,7 +214,7 @@ export default function MenuSearch({
                             <span className="block truncate font-sans text-[11.5px] font-semibold uppercase tracking-[0.065em] text-charcoal">
                               {product.name}
                             </span>
-                            <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.1em] text-charcoal/40">
+                            <span className="mt-0.5 block font-mono text-[7.5px] uppercase tracking-[0.1em] text-charcoal/40">
                               {category?.name}
                               {product.subgroup ? ` · ${product.subgroup}` : ''}
                             </span>
