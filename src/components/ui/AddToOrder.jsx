@@ -95,11 +95,9 @@ export default function AddToOrder({
         onClick={addSimple}
         aria-label={`Añadir ${product.name}`}
         title={`Añadir ${product.name}`}
-        className={`vf-glass-tint grid shrink-0 place-items-center rounded-full shadow-sm transition-all duration-300 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
-          dark
-            ? 'bg-cream text-terracotta hover:bg-gold hover:text-charcoal'
-            : 'bg-terracotta text-cream hover:bg-terracotta-deep'
-        } ${compact ? 'h-8 w-8' : 'h-10 w-10'} ${className}`}
+        className={`vf-glass-tint grid shrink-0 place-items-center rounded-full bg-terracotta text-cream shadow-sm transition-all duration-300 hover:scale-105 hover:bg-terracotta-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+          compact ? 'h-8 w-8' : 'h-10 w-10'
+        } ${className}`}
       >
         <Plus size={compact ? 13 : 15} strokeWidth={2.2} aria-hidden="true" />
       </button>
@@ -114,19 +112,13 @@ export default function AddToOrder({
         aria-haspopup="dialog"
         aria-label={`${quantity > 0 ? 'Editar' : label}: ${product.name}`}
         title={quantity > 0 ? `Editar ${product.name}` : `${label}: ${product.name}`}
-        className={`vf-glass-tint relative grid shrink-0 place-items-center rounded-full shadow-sm transition-all duration-300 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
-          dark
-            ? 'bg-cream text-terracotta hover:bg-gold hover:text-charcoal'
-            : 'bg-terracotta text-cream hover:bg-terracotta-deep'
-        } ${compact ? 'h-8 w-8' : 'h-10 w-10'} ${className}`}
+        className={`vf-glass-tint relative grid shrink-0 place-items-center rounded-full bg-terracotta text-cream shadow-sm transition-all duration-300 hover:scale-105 hover:bg-terracotta-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+          compact ? 'h-8 w-8' : 'h-10 w-10'
+        } ${className}`}
       >
         <SlidersHorizontal size={compact ? 13 : 15} strokeWidth={1.9} aria-hidden="true" />
         {quantity > 0 && (
-          <span
-            className={`absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full px-1 font-mono text-[8px] leading-none ${
-              dark ? 'bg-terracotta text-cream' : 'bg-gold text-charcoal'
-            }`}
-          >
+          <span className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 font-mono text-[8px] leading-none text-charcoal">
             {quantity}
           </span>
         )}

@@ -48,10 +48,10 @@ function PriceOptionGroup({ product, config, onChange }) {
   return (
     <fieldset>
       <legend className="flex w-full items-center justify-between gap-3">
-        <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-cream">
+        <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal">
           {product.pendingPresentation ? 'Elige el importe' : 'Presentación'}
         </span>
-        <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-cream/50">
+        <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-charcoal/35">
           Obligatorio
         </span>
       </legend>
@@ -61,10 +61,10 @@ function PriceOptionGroup({ product, config, onChange }) {
           return (
             <label
               key={option.id}
-              className={`vf-glass-field-menu relative flex cursor-pointer flex-col rounded-2xl border p-3.5 transition-all duration-200 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-gold ${
+              className={`vf-glass-field relative flex cursor-pointer flex-col rounded-2xl border p-3.5 transition-all duration-200 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-gold ${
                 checked
-                  ? 'border-gold bg-cream/[0.12] shadow-sm'
-                  : 'border-cream/15 hover:border-cream/40'
+                  ? 'border-terracotta bg-terracotta/[0.06] shadow-sm'
+                  : 'border-charcoal/12 hover:border-terracotta/35'
               }`}
             >
               <input
@@ -76,12 +76,12 @@ function PriceOptionGroup({ product, config, onChange }) {
                 className="sr-only"
               />
               <span className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[15px] font-medium text-cream">
+                <span className="font-mono text-[15px] font-medium text-terracotta">
                   {formatPrice(option.price)}
                 </span>
                 <span
                   className={`grid h-4 w-4 place-items-center rounded-full border ${
-                    checked ? 'border-gold bg-gold text-charcoal' : 'border-cream/30'
+                    checked ? 'border-terracotta bg-terracotta text-cream' : 'border-charcoal/20'
                   }`}
                   aria-hidden="true"
                 >
@@ -89,7 +89,7 @@ function PriceOptionGroup({ product, config, onChange }) {
                 </span>
               </span>
               {product.pendingPresentation && (
-                <span className="mt-1 font-mono text-[7px] uppercase tracking-[0.1em] text-cream/55">
+                <span className="mt-1 font-mono text-[7px] uppercase tracking-[0.1em] text-charcoal/40">
                   Presentación por confirmar
                 </span>
               )}
@@ -98,7 +98,7 @@ function PriceOptionGroup({ product, config, onChange }) {
         })}
       </div>
       {product.priceOptions.length > 1 && (
-        <p className="mt-2 font-mono text-[7.5px] uppercase leading-relaxed tracking-[0.1em] text-cream/55">
+        <p className="mt-2 font-mono text-[7.5px] uppercase leading-relaxed tracking-[0.1em] text-charcoal/40">
           El menú solo indica estos importes; no se asigna una presentación sin confirmación.
         </p>
       )}
@@ -111,10 +111,10 @@ function VariantGroup({ product, config, onChange }) {
   return (
     <fieldset>
       <legend className="flex w-full items-center justify-between gap-3">
-        <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-cream">
+        <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal">
           Presentación
         </span>
-        <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-cream/50">
+        <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-charcoal/35">
           Obligatorio
         </span>
       </legend>
@@ -124,10 +124,10 @@ function VariantGroup({ product, config, onChange }) {
           return (
             <label
               key={variant.id}
-              className={`vf-glass-field-menu relative flex cursor-pointer items-center justify-between gap-2 rounded-2xl border p-3.5 transition-all duration-200 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-gold ${
+              className={`vf-glass-field relative flex cursor-pointer items-center justify-between gap-2 rounded-2xl border p-3.5 transition-all duration-200 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-gold ${
                 checked
-                  ? 'border-gold bg-cream/[0.12] shadow-sm'
-                  : 'border-cream/15 hover:border-cream/40'
+                  ? 'border-terracotta bg-terracotta/[0.06] shadow-sm'
+                  : 'border-charcoal/12 hover:border-terracotta/35'
               }`}
             >
               <input
@@ -138,16 +138,16 @@ function VariantGroup({ product, config, onChange }) {
                 onChange={() => onChange(variant.id)}
                 className="sr-only"
               />
-              <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.1em] text-cream">
+              <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.1em] text-charcoal">
                 {variant.label}
               </span>
               <span className="flex items-center gap-2">
-                <span className="font-mono text-[11px] text-cream">
+                <span className="font-mono text-[11px] text-terracotta">
                   {formatPrice(variant.price)}
                 </span>
                 <span
                   className={`grid h-4 w-4 place-items-center rounded-full border ${
-                    checked ? 'border-gold bg-gold text-charcoal' : 'border-cream/30'
+                    checked ? 'border-terracotta bg-terracotta text-cream' : 'border-charcoal/20'
                   }`}
                   aria-hidden="true"
                 >
@@ -170,29 +170,29 @@ function OptionGroup({ group, product, config, onToggle, dark = false }) {
   const complete = selected.length >= min
 
   return (
-    <fieldset className="vf-glass-inset-menu rounded-[1.5rem] border border-cream/15 p-4 sm:p-5">
+    <fieldset className="vf-glass-inset rounded-[1.5rem] border p-4 sm:p-5">
       <legend className="sr-only">{group.label}</legend>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-cream">
+            <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal">
               {group.label}
             </span>
             {group.required ? (
               <span
                 className={`rounded-full px-2 py-0.5 font-mono text-[7px] uppercase tracking-[0.1em] ${
-                  complete ? 'bg-cream/10 text-cream/80' : 'bg-gold/15 text-gold'
+                  complete ? 'bg-forest/10 text-forest' : 'bg-terracotta/10 text-terracotta'
                 }`}
               >
                 {complete ? 'Completo' : 'Obligatorio'}
               </span>
             ) : (
-              <span className="rounded-full bg-cream/10 px-2 py-0.5 font-mono text-[7px] uppercase tracking-[0.1em] text-cream/60">
+              <span className="rounded-full bg-charcoal/[0.05] px-2 py-0.5 font-mono text-[7px] uppercase tracking-[0.1em] text-charcoal/40">
                 Opcional
               </span>
             )}
           </div>
-          <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.1em] text-cream/55">
+          <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.1em] text-charcoal/40">
             {group.instruction}
             {max ? ` · ${selected.length}/${max}` : ''}
           </p>
@@ -200,8 +200,8 @@ function OptionGroup({ group, product, config, onToggle, dark = false }) {
         <span
           className={`grid h-5 w-5 place-items-center rounded-full border ${
             complete
-              ? 'border-gold/50 bg-gold/15 text-gold'
-              : 'border-cream/20 text-cream/35'
+              ? 'border-forest/30 bg-forest/10 text-forest'
+              : 'border-charcoal/15 text-charcoal/25'
           }`}
           aria-hidden="true"
         >
@@ -218,8 +218,8 @@ function OptionGroup({ group, product, config, onToggle, dark = false }) {
               key={choice.id}
               className={`relative flex items-start gap-2.5 rounded-xl border px-3 py-2.5 transition-all duration-200 focus-within:outline focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-gold ${
                 checked
-                  ? 'border-gold/60 bg-cream/[0.12] shadow-sm'
-                  : 'border-transparent bg-cream/[0.05] hover:border-cream/20'
+                  ? 'border-terracotta/60 bg-ivory shadow-sm'
+                  : 'border-transparent bg-ivory/55 hover:border-charcoal/10'
               } ${disabled ? 'cursor-not-allowed opacity-35' : 'cursor-pointer'}`}
             >
               <input
@@ -236,40 +236,40 @@ function OptionGroup({ group, product, config, onToggle, dark = false }) {
                   group.type === 'single' ? 'rounded-full' : 'rounded-[4px]'
                 } ${
                   checked
-                    ? 'border-gold bg-gold text-charcoal'
-                    : 'border-cream/30 bg-cream/[0.06]'
+                    ? 'border-terracotta bg-terracotta text-cream'
+                    : 'border-charcoal/20 bg-ivory'
                 }`}
                 aria-hidden="true"
               >
                 {checked && <Check size={9} strokeWidth={3} />}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[10px] font-medium leading-snug text-cream">
+                <span className="block text-[10px] font-medium leading-snug text-charcoal">
                   {choice.name}
                 </span>
                 {choice.group && (
-                  <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.1em] text-cream/50">
+                  <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.1em] text-charcoal/35">
                     {choice.group}
                   </span>
                 )}
                 {choice.description && (
-                  <span className="mt-0.5 line-clamp-2 block text-[7.5px] leading-snug text-cream/60">
+                  <span className="mt-0.5 line-clamp-2 block text-[7.5px] leading-snug text-charcoal/45">
                     {choice.description}
                   </span>
                 )}
                 {choice.incompleteDescription && (
-                  <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.06em] text-gold/75">
+                  <span className="mt-0.5 block font-mono text-[6.5px] uppercase tracking-[0.06em] text-terracotta/60">
                     Descripción incompleta en la carta
                   </span>
                 )}
                 {choice.pendingPrice && (
-                  <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.06em] text-gold/85">
+                  <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.06em] text-terracotta/70">
                     Recargo por confirmar
                   </span>
                 )}
               </span>
               {choice.price > 0 && (
-                <span className="mt-0.5 shrink-0 font-mono text-[9px] text-cream">
+                <span className="mt-0.5 shrink-0 font-mono text-[9px] text-terracotta">
                   +{formatPrice(choice.price)}
                 </span>
               )}
@@ -279,7 +279,7 @@ function OptionGroup({ group, product, config, onToggle, dark = false }) {
       </div>
 
       {group.note && (
-        <p className="mt-3 flex items-start gap-1.5 border-t border-cream/15 pt-2.5 font-mono text-[7px] uppercase leading-relaxed tracking-[0.08em] text-cream/55">
+        <p className="mt-3 flex items-start gap-1.5 border-t border-charcoal/10 pt-2.5 font-mono text-[7px] uppercase leading-relaxed tracking-[0.08em] text-charcoal/40">
           <AlertCircle size={9} className="mt-0.5 shrink-0" aria-hidden="true" />
           {group.note}
         </p>
@@ -375,11 +375,11 @@ export default function ProductModal({ product, line, onClose }) {
       : 'Añadir'
 
   const footer = (
-    <div className="vf-glass-toolbar-menu shrink-0 border-t border-cream/15 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3.5 sm:px-6">
+    <div className="vf-glass-toolbar shrink-0 border-t border-charcoal/10 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3.5 sm:px-6">
       {error && (
         <p
           role="alert"
-          className="mb-2.5 flex items-center gap-1.5 rounded-xl bg-gold/15 px-3 py-2 font-mono text-[8px] uppercase tracking-[0.08em] text-gold"
+          className="mb-2.5 flex items-center gap-1.5 rounded-xl bg-terracotta/10 px-3 py-2 font-mono text-[8px] uppercase tracking-[0.08em] text-terracotta"
         >
           <AlertCircle size={11} aria-hidden="true" />
           {error}
@@ -387,16 +387,16 @@ export default function ProductModal({ product, line, onClose }) {
       )}
       <div className="flex items-center gap-3">
         <div className="hidden sm:block">
-          <span className="block font-mono text-[7px] uppercase tracking-[0.16em] text-cream/55">
+          <span className="block font-mono text-[7px] uppercase tracking-[0.16em] text-charcoal/40">
             Cantidad
           </span>
           <div className="mt-1">
-            <QtyStepper value={qty} min={1} max={20} onChange={setQty} label="Cantidad" tone="dark" />
+            <QtyStepper value={qty} min={1} max={20} onChange={setQty} label="Cantidad" />
           </div>
         </div>
 
         <div className="flex-1 sm:text-right">
-          <span className="block font-mono text-[7px] uppercase tracking-[0.16em] text-cream/55">
+          <span className="block font-mono text-[7px] uppercase tracking-[0.16em] text-charcoal/40">
             {(product.priceOptions?.length > 1 && !config.priceOptionId) ||
             (product.variants?.length > 1 && !config.variantId)
               ? 'Desde'
@@ -404,7 +404,7 @@ export default function ProductModal({ product, line, onClose }) {
                 ? 'Importe seleccionado'
                 : 'Total'}
           </span>
-          <span className="mt-0.5 block font-mono text-xl font-medium tracking-tight text-cream">
+          <span className="mt-0.5 block font-mono text-xl font-medium tracking-tight text-terracotta">
             {formatPrice(unitPrice * qty)}
           </span>
         </div>
@@ -413,7 +413,7 @@ export default function ProductModal({ product, line, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="vf-glass-tint inline-flex h-12 items-center justify-center gap-2 rounded-full bg-cream px-6 font-sans text-[9px] font-semibold uppercase tracking-[0.18em] text-terracotta transition hover:bg-gold hover:text-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            className="vf-glass-tint inline-flex h-12 items-center justify-center gap-2 rounded-full bg-charcoal px-6 font-sans text-[9px] font-semibold uppercase tracking-[0.18em] text-cream transition hover:bg-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
             Entendido
           </button>
@@ -422,10 +422,10 @@ export default function ProductModal({ product, line, onClose }) {
             <button
               type="submit"
               form={`product-form-${product.id}`}
-              className={`group relative inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 font-sans text-[9px] font-semibold uppercase tracking-[0.16em] text-terracotta transition-all duration-300 hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:px-6 ${
+              className={`group relative inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 font-sans text-[9px] font-semibold uppercase tracking-[0.16em] text-cream transition-all duration-300 hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:px-6 ${
                 complete || !attempted
-                  ? 'bg-cream hover:bg-gold hover:text-charcoal'
-                  : 'bg-cream'
+                  ? 'bg-terracotta hover:bg-terracotta-deep'
+                  : 'bg-terracotta'
               }`}
             >
               <GlassFinish
@@ -436,14 +436,14 @@ export default function ProductModal({ product, line, onClose }) {
               <ShoppingBag size={13} strokeWidth={1.8} aria-hidden="true" />
               {line ? addLabel : complete ? addLabel : 'Revisar opciones'}
             </button>
-            <span className="hidden text-right font-mono text-[7px] uppercase tracking-[0.08em] text-cream/50 sm:block">
+            <span className="hidden text-right font-mono text-[7px] uppercase tracking-[0.08em] text-charcoal/35 sm:block">
               {pending ? 'Incluye precio por confirmar' : 'IVA incluido'}
             </span>
           </div>
         )}
 
         <div className="sm:hidden">
-          <QtyStepper value={qty} min={1} max={20} onChange={setQty} compact label="Cantidad" tone="dark" />
+          <QtyStepper value={qty} min={1} max={20} onChange={setQty} compact label="Cantidad" />
         </div>
       </div>
     </div>
@@ -462,13 +462,13 @@ export default function ProductModal({ product, line, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="product-modal-title"
-        className="vf-glass-panel-menu menu-theme sheet-in relative flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-[2rem] border border-cream/25 sm:max-h-[90dvh] sm:rounded-[2.5rem]"
+        className="vf-glass-panel sheet-in relative flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-[2rem] border sm:max-h-[90dvh] sm:rounded-[2.5rem]"
       >
         <button
           ref={closeRef}
           type="button"
           onClick={onClose}
-          className="vf-glass-chip-menu absolute right-3 top-3 z-20 grid h-9 w-9 place-items-center rounded-full border border-cream/20 text-cream transition hover:border-cream/50 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:right-4 sm:top-4"
+          className="vf-glass-chip absolute right-3 top-3 z-20 grid h-9 w-9 place-items-center rounded-full border text-charcoal transition hover:border-terracotta/40 hover:text-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:right-4 sm:top-4"
           aria-label="Cerrar detalles"
         >
           <X size={15} strokeWidth={2} aria-hidden="true" />
@@ -505,7 +505,7 @@ export default function ProductModal({ product, line, onClose }) {
                   </div>
                 </div>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/35 via-transparent to-charcoal/10 lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-terracotta-deep/10" />
+              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/35 via-transparent to-charcoal/10 lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-ivory/5" />
               {product.image && (
                 <span className="vf-glass-chip-dark absolute bottom-4 left-4 z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[7px] uppercase tracking-[0.14em] text-cream/80">
                   {product.referential ? (
@@ -519,17 +519,17 @@ export default function ProductModal({ product, line, onClose }) {
             </div>
 
             <div className="p-5 pt-14 sm:p-7 sm:pt-16 lg:p-8 lg:pt-16">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-[8px] uppercase tracking-[0.2em] text-gold/85">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[8px] uppercase tracking-[0.2em] text-terracotta/70">
                 <span>{category?.navLabel}</span>
                 {product.weight && (
                   <>
-                    <span className="h-px w-4 bg-gold/40" aria-hidden="true" />
+                    <span className="h-px w-4 bg-terracotta/30" aria-hidden="true" />
                     <span>{product.weight}</span>
                   </>
                 )}
                 {product.meta && (
                   <>
-                    <span className="h-px w-4 bg-gold/40" aria-hidden="true" />
+                    <span className="h-px w-4 bg-terracotta/30" aria-hidden="true" />
                     <span>{product.meta}</span>
                   </>
                 )}
@@ -537,23 +537,23 @@ export default function ProductModal({ product, line, onClose }) {
 
               <h2
                 id="product-modal-title"
-                className="mt-2 font-display text-[2.3rem] font-light leading-[1.04] tracking-[-0.015em] text-cream sm:text-[2.8rem]"
+                className="mt-2 font-display text-[2.3rem] font-light leading-[1.04] tracking-[-0.015em] text-charcoal sm:text-[2.8rem]"
               >
                 {product.name}
               </h2>
 
               {product.description ? (
-                <p className="mt-3 text-[12px] leading-relaxed text-cream/75">
+                <p className="mt-3 text-[12px] leading-relaxed text-charcoal/60">
                   {product.description}
                 </p>
               ) : (
-                <p className="mt-3 flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.12em] text-cream/50">
+                <p className="mt-3 flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.12em] text-charcoal/35">
                   <ImageOff size={11} aria-hidden="true" /> Consulta la preparación en el local
                 </p>
               )}
 
               {product.incompleteDescription && (
-                <p className="mt-3 flex items-start gap-2 rounded-xl bg-gold/10 px-3 py-2.5 font-mono text-[8px] uppercase leading-relaxed tracking-[0.06em] text-gold/90">
+                <p className="mt-3 flex items-start gap-2 rounded-xl bg-terracotta/[0.07] px-3 py-2.5 font-mono text-[8px] uppercase leading-relaxed tracking-[0.06em] text-terracotta/80">
                   <AlertCircle size={11} className="mt-0.5 shrink-0" aria-hidden="true" />
                   La descripción de la carta original está incompleta. No añadimos ingredientes
                   que no estén confirmados.
@@ -565,7 +565,7 @@ export default function ProductModal({ product, line, onClose }) {
                   {product.notes.map((note) => (
                     <p
                       key={note}
-                      className="flex items-start gap-1.5 font-mono text-[8px] uppercase leading-relaxed tracking-[0.06em] text-cream/55"
+                      className="flex items-start gap-1.5 font-mono text-[8px] uppercase leading-relaxed tracking-[0.06em] text-charcoal/40"
                     >
                       <AlertCircle size={9} className="mt-0.5 shrink-0" aria-hidden="true" />
                       {note}
@@ -635,33 +635,33 @@ export default function ProductModal({ product, line, onClose }) {
                 ))}
 
                 {!groups.length && !product.priceOptions?.length && !product.variants?.length && (
-                  <div className="vf-glass-ticket-menu flex items-center gap-2 rounded-2xl border border-cream/15 px-4 py-3 font-mono text-[8px] uppercase tracking-[0.1em] text-cream/60">
-                    <Check size={11} className="text-gold" aria-hidden="true" />
+                  <div className="vf-glass-ticket flex items-center gap-2 rounded-2xl border border-charcoal/10 px-4 py-3 font-mono text-[8px] uppercase tracking-[0.1em] text-charcoal/45">
+                    <Check size={11} className="text-forest" aria-hidden="true" />
                     Listo para añadir a tu pedido
                   </div>
                 )}
               </form>
 
               {attempted && !complete && (
-                <p className="mt-3 flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.08em] text-gold">
+                <p className="mt-3 flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.08em] text-terracotta">
                   <AlertCircle size={10} aria-hidden="true" />
                   Falta elegir: {missing.join(', ')}
                 </p>
               )}
 
               {summary.length > 0 && (
-                <div className="vf-glass-ticket-menu mt-4 rounded-2xl border border-cream/15 px-4 py-3">
-                  <span className="font-mono text-[7px] uppercase tracking-[0.18em] text-cream/50">
+                <div className="vf-glass-ticket mt-4 rounded-2xl border border-charcoal/10 px-4 py-3">
+                  <span className="font-mono text-[7px] uppercase tracking-[0.18em] text-charcoal/35">
                     Tu selección
                   </span>
-                  <p className="mt-1 text-[10px] leading-relaxed text-cream/65">
+                  <p className="mt-1 text-[10px] leading-relaxed text-charcoal/55">
                     {summary.join(' · ')}
                   </p>
                 </div>
               )}
 
               {pending && (
-                <p className="mt-3 flex items-start gap-1.5 font-mono text-[7.5px] uppercase leading-relaxed tracking-[0.06em] text-gold/85">
+                <p className="mt-3 flex items-start gap-1.5 font-mono text-[7.5px] uppercase leading-relaxed tracking-[0.06em] text-terracotta/65">
                   <AlertCircle size={10} className="mt-0.5 shrink-0" aria-hidden="true" />
                   Hay una opción con precio por confirmar. No añadimos cargos que la carta no
                   indique.

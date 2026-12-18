@@ -52,13 +52,6 @@ function Experience() {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   }, [route.key])
 
-  const isMenuRoute = route.name === 'categories' || route.name === 'category'
-
-  useEffect(() => {
-    document.body.classList.toggle('menu-route', isMenuRoute)
-    return () => document.body.classList.remove('menu-route')
-  }, [isMenuRoute])
-
   useEffect(() => {
     const category = route.name === 'category' ? CATEGORY_BY_ID[route.categoryId] : null
     document.title = category ? `${category.name} · Vida & Fuego` : PAGE_TITLES[route.name]
@@ -106,9 +99,7 @@ function Experience() {
 
       {(route.name === 'about' || route.name === 'how') && <Footer />}
 
-      {route.name !== 'home' && (
-        <PageLoader key={`loader-${route.key}`} tone={isMenuRoute ? 'dark' : 'light'} />
-      )}
+      {route.name !== 'home' && <PageLoader key={`loader-${route.key}`} />}
 
       <MobileOrderBar />
       <CartDrawer onEditLine={editLine} />

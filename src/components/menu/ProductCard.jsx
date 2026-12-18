@@ -19,7 +19,7 @@ function TypographicPanel({ product, portrait = false }) {
       >
         {initial}
       </span>
-      <div className="absolute left-3 top-3 flex items-center gap-1.5 font-mono text-[7.5px] uppercase tracking-[0.2em] text-cream/60">
+      <div className="absolute left-3 top-3 flex items-center gap-1.5 font-mono text-[6.5px] uppercase tracking-[0.2em] text-cream/60">
         <Flame size={9} strokeWidth={1.5} aria-hidden="true" /> De la casa
       </div>
       <div className="absolute bottom-3 left-3 right-3">
@@ -37,11 +37,11 @@ function Price({ product, className = '' }) {
   const hasChoices = product.priceOptions?.length > 1 || product.variants?.length > 1
   return (
     <div className={`min-w-0 ${className}`}>
-      <span className="block whitespace-nowrap font-mono text-[14px] font-semibold tracking-tight text-cream">
+      <span className="block whitespace-nowrap font-mono text-[14px] font-semibold tracking-tight text-terracotta">
         {priceLabel}
       </span>
       {hasChoices && (
-        <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.08em] text-cream/50">
+        <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.08em] text-charcoal/35">
           Elige opción
         </span>
       )}
@@ -56,7 +56,7 @@ function Tile({ product, onOpen, onConfigure, className = '' }) {
 
   return (
     <article
-      className={`vf-glass-card-menu group relative flex min-h-[5.5rem] overflow-hidden rounded-2xl border border-cream/15 text-cream transition-all duration-300 active:scale-[0.99] ${className}`}
+      className={`vf-glass-card group relative flex min-h-[5.5rem] overflow-hidden rounded-2xl border text-charcoal transition-shadow duration-300 ${className}`}
     >
       {hasImage ? (
         <button
@@ -79,7 +79,7 @@ function Tile({ product, onOpen, onConfigure, className = '' }) {
       ) : (
         <div
           aria-hidden="true"
-          className="relative w-9 shrink-0 overflow-hidden bg-cream/[0.06] text-cream/40"
+          className="relative w-9 shrink-0 overflow-hidden bg-forest/[0.07] text-forest/50"
         >
           <span className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center">
             <Flame size={12} strokeWidth={1.4} className="mx-auto" />
@@ -91,24 +91,24 @@ function Tile({ product, onOpen, onConfigure, className = '' }) {
         <button
           type="button"
           onClick={() => onOpen(product)}
-          className="line-clamp-2 text-left font-sans text-[11.5px] font-semibold uppercase leading-[1.3] tracking-[0.05em] text-cream transition-colors hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className="line-clamp-2 text-left font-sans text-[11.5px] font-semibold uppercase leading-[1.3] tracking-[0.05em] text-charcoal transition-colors hover:text-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
         >
           {product.name}
         </button>
 
         {meta && (
-          <span className="mt-0.5 truncate font-mono text-[7.5px] uppercase tracking-[0.1em] text-cream/55">
+          <span className="mt-0.5 truncate font-mono text-[6.5px] uppercase tracking-[0.1em] text-charcoal/35">
             {meta}
           </span>
         )}
 
         <div className="mt-auto flex flex-wrap items-end justify-between gap-x-1 gap-y-1 pt-1.5">
           <div className="min-w-0">
-            <span className="block whitespace-nowrap font-mono text-[13.5px] font-semibold tracking-tight text-cream">
+            <span className="block whitespace-nowrap font-mono text-[13.5px] font-semibold tracking-tight text-terracotta">
               {priceLabel}
             </span>
             {(product.priceOptions?.length > 1 || product.variants?.length > 1) && (
-              <span className="block font-mono text-[7px] uppercase tracking-[0.06em] text-cream/50">
+              <span className="block font-mono text-[6.5px] uppercase tracking-[0.06em] text-charcoal/35">
                 Según opción
               </span>
             )}
@@ -118,7 +118,6 @@ function Tile({ product, onOpen, onConfigure, className = '' }) {
             onConfigure={onConfigure}
             compact
             iconOnly
-            dark
             className="shrink-0"
           />
         </div>
@@ -144,7 +143,7 @@ export default function ProductCard({
 
   return (
     <article
-      className={`vf-glass-card-menu group relative flex flex-col overflow-hidden rounded-[1.35rem] border border-cream/15 text-cream transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.995] ${className}`}
+      className={`vf-glass-card group relative flex flex-col overflow-hidden rounded-[1.35rem] border text-charcoal transition-all duration-300 hover:-translate-y-0.5 ${className}`}
     >
       <div
         className={`relative aspect-[4/3] overflow-hidden ${
@@ -185,13 +184,13 @@ export default function ProductCard({
         )}
 
         {meta && (
-          <span className="vf-glass-chip-dark absolute bottom-2 left-2 z-10 max-w-[calc(100%-1rem)] truncate rounded-full px-2 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.1em] text-cream/90">
+          <span className="vf-glass-chip-dark absolute bottom-2 left-2 z-10 max-w-[calc(100%-1rem)] truncate rounded-full px-2 py-0.5 font-mono text-[6.5px] uppercase tracking-[0.1em] text-cream/90">
             {meta}
           </span>
         )}
 
         {product.available === false && (
-          <span className="absolute right-2 top-2 z-10 rounded-full bg-charcoal/80 px-2 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.1em] text-cream">
+          <span className="absolute right-2 top-2 z-10 rounded-full bg-charcoal/80 px-2 py-0.5 font-mono text-[6.5px] uppercase tracking-[0.1em] text-cream">
             No disponible
           </span>
         )}
@@ -201,13 +200,13 @@ export default function ProductCard({
         <button
           type="button"
           onClick={() => onOpen(product)}
-          className="line-clamp-2 min-h-[2.2rem] text-left font-sans text-[11.5px] font-semibold uppercase leading-[1.3] tracking-[0.055em] text-cream transition-colors hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className="line-clamp-2 min-h-[2.2rem] text-left font-sans text-[11.5px] font-semibold uppercase leading-[1.3] tracking-[0.055em] text-charcoal transition-colors hover:text-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
         >
           {product.name}
         </button>
 
         {product.description ? (
-          <p className="mt-1 line-clamp-2 text-[9px] leading-[1.45] text-cream/65">
+          <p className="mt-1 line-clamp-2 text-[9px] leading-[1.45] text-charcoal/50">
             {product.description}
           </p>
         ) : (
@@ -221,7 +220,6 @@ export default function ProductCard({
             onConfigure={onConfigure}
             compact
             iconOnly
-            dark
             className="shrink-0"
           />
         </div>
@@ -231,5 +229,5 @@ export default function ProductCard({
 }
 
 export function SimplePrice({ value }) {
-  return <span className="font-mono text-[13px] text-cream">{formatPrice(value)}</span>
+  return <span className="font-mono text-[13px] text-terracotta">{formatPrice(value)}</span>
 }
