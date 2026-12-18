@@ -111,14 +111,14 @@ export default function CategoryView({ categoryId, onOpen, onConfigure }) {
             href={categoryHref(previous.id)}
             className="vf-glass-card-menu group flex min-h-[4.5rem] flex-col justify-between rounded-2xl border border-cream/15 p-3.5 transition hover:-translate-y-0.5 hover:border-cream/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
-            <span className={`inline-flex items-center gap-1 font-mono text-[6.5px] uppercase tracking-[0.16em] ${tone.cardMuted}`}>
+            <span className={`inline-flex items-center gap-1 font-mono text-[7.5px] uppercase tracking-[0.16em] ${tone.cardMuted}`}>
               <ArrowLeft size={10} aria-hidden="true" />
               Anterior
             </span>
             <span className={`mt-2 font-display text-lg font-light italic leading-tight ${tone.cardText}`}>
               {previous.navLabel}
             </span>
-            <span className={`mt-1 font-mono text-[6.5px] uppercase tracking-[0.1em] ${tone.cardMuted}`}>
+            <span className={`mt-1 font-mono text-[7.5px] uppercase tracking-[0.1em] ${tone.cardMuted}`}>
               {previousCount} {previousCount === 1 ? 'plato' : 'platos'}
             </span>
           </a>
@@ -127,21 +127,21 @@ export default function CategoryView({ categoryId, onOpen, onConfigure }) {
             href={categoryHref(next.id)}
             className="vf-glass-card-menu group flex min-h-[4.5rem] flex-col justify-between rounded-2xl border border-cream/15 p-3.5 text-right transition hover:-translate-y-0.5 hover:border-cream/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
-            <span className={`inline-flex items-center justify-end gap-1 font-mono text-[6.5px] uppercase tracking-[0.16em] ${tone.cardMuted}`}>
+            <span className={`inline-flex items-center justify-end gap-1 font-mono text-[7.5px] uppercase tracking-[0.16em] ${tone.cardMuted}`}>
               Siguiente
               <ArrowRight size={10} aria-hidden="true" />
             </span>
             <span className={`mt-2 font-display text-lg font-light italic leading-tight ${tone.cardText}`}>
               {next.navLabel}
             </span>
-            <span className={`mt-1 font-mono text-[6.5px] uppercase tracking-[0.1em] ${tone.cardMuted}`}>
+            <span className={`mt-1 font-mono text-[7.5px] uppercase tracking-[0.1em] ${tone.cardMuted}`}>
               {nextCount} {nextCount === 1 ? 'plato' : 'platos'}
             </span>
           </a>
         </nav>
 
         <div
-          className={`mt-8 flex flex-col gap-2 border-t pt-4 font-mono text-[6.5px] uppercase leading-relaxed tracking-[0.08em] sm:flex-row sm:items-center sm:justify-between ${tone.border} ${tone.muted}`}
+          className={`mt-8 flex flex-col gap-2 border-t pt-4 font-mono text-[7.5px] uppercase leading-relaxed tracking-[0.08em] sm:flex-row sm:items-center sm:justify-between ${tone.border} ${tone.muted}`}
         >
           <p>{SITE.priceNotice}</p>
           <p className="inline-flex items-center gap-1.5">

@@ -18,7 +18,7 @@ function CategoryTile({ category, index }) {
         <span className="font-mono text-[9px] tabular-nums tracking-[0.12em] text-cream/45">
           {String(index + 1).padStart(2, '0')}
         </span>
-        <span className="line-clamp-1 max-w-[72%] text-right font-mono text-[6.5px] uppercase tracking-[0.08em] text-gold/80 sm:text-[7px] sm:tracking-[0.12em]">
+        <span className="line-clamp-1 max-w-[72%] text-right font-mono text-[7.5px] uppercase tracking-[0.08em] text-gold/80 sm:text-[8px] sm:tracking-[0.12em]">
           {category.kicker}
         </span>
       </div>

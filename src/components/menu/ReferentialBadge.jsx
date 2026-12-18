@@ -17,7 +17,7 @@ export default function ReferentialBadge({ dark = false, compact = false, iconOn
     <span
       className={`vf-glass-chip-dark inline-flex items-center gap-1 rounded-full py-1 font-mono uppercase tracking-[0.14em] ${
         dark ? 'text-cream' : 'text-cream/90'
-      } ${compact ? 'px-2 text-[6.5px]' : 'px-2.5 text-[8px] tracking-[0.16em]'} ${className}`}
+      } ${compact ? 'px-2 text-[7px]' : 'px-2.5 text-[8px] tracking-[0.16em]'} ${className}`}
     >
       <ImageOff size={compact ? 7 : 9} aria-hidden="true" />
       {compact ? 'Referencial' : 'Imagen referencial'}

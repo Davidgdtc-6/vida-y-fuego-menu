@@ -258,7 +258,7 @@ function OptionGroup({ group, product, config, onToggle, dark = false }) {
                   </span>
                 )}
                 {choice.incompleteDescription && (
-                  <span className="mt-0.5 block font-mono text-[6.5px] uppercase tracking-[0.06em] text-gold/75">
+                  <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.06em] text-gold/75">
                     Descripción incompleta en la carta
                   </span>
                 )}
