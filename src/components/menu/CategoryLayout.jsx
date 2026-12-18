@@ -35,35 +35,35 @@ function MenuRow({ product, onOpen, onConfigure }) {
   return (
     <li
       data-reveal="item"
-      className="group flex items-center gap-3 border-b border-charcoal/10 py-3"
+      className="group flex items-center gap-3 border-b border-cream/15 py-3"
     >
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
           <button
             type="button"
             onClick={() => onOpen(product)}
-            className="text-left font-sans text-[12px] font-semibold uppercase leading-snug tracking-[0.065em] text-charcoal transition-colors hover:text-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            className="text-left font-sans text-[12px] font-semibold uppercase leading-snug tracking-[0.065em] text-cream transition-colors hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
             {product.name}
           </button>
           {product.weight && (
-            <span className="vf-glass-chip rounded-full px-2 py-0.5 font-mono text-[7px] uppercase tracking-[0.08em] text-charcoal/45">
+            <span className="vf-glass-chip-menu rounded-full border border-cream/15 px-2 py-0.5 font-mono text-[7px] uppercase tracking-[0.08em] text-cream/65">
               {product.weight}
             </span>
           )}
         </div>
         {product.meta && (
-          <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.12em] text-charcoal/40">
+          <span className="mt-0.5 block font-mono text-[7px] uppercase tracking-[0.12em] text-cream/50">
             {product.meta}
           </span>
         )}
       </div>
 
       <div className="flex shrink-0 items-center gap-3">
-        <span className="whitespace-nowrap font-mono text-[14px] font-semibold tracking-tight text-terracotta">
+        <span className="whitespace-nowrap font-mono text-[14px] font-semibold tracking-tight text-cream">
           {describeCardPrice(product)}
         </span>
-        <AddToOrder product={product} onConfigure={onConfigure} compact className="shrink-0" />
+        <AddToOrder product={product} onConfigure={onConfigure} compact dark className="shrink-0" />
       </div>
     </li>
   )
@@ -88,7 +88,7 @@ function FeatureImage({ slug, alt, children, className = '', sizes = '(min-width
 function SectionNote({ children, className = '' }) {
   return (
     <div
-      className={`vf-glass-ticket flex items-start gap-2.5 rounded-2xl border border-charcoal/10 px-4 py-3 text-[10px] leading-relaxed text-charcoal/55 ${className}`}
+      className={`vf-glass-ticket-menu flex items-start gap-2.5 rounded-2xl border border-cream/15 px-4 py-3 text-[10px] leading-relaxed text-cream/65 ${className}`}
     >
       <AlertCircle size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
       <p>{children}</p>
@@ -98,13 +98,13 @@ function SectionNote({ children, className = '' }) {
 
 function GroupLabel({ children, count }) {
   return (
-    <div className="mb-2 flex items-center gap-3 border-b border-charcoal/10 pb-1.5">
-      <h3 className="font-mono text-[8px] uppercase tracking-[0.24em] text-charcoal/50">
+    <div className="mb-2 flex items-center gap-3 border-b border-cream/15 pb-1.5">
+      <h3 className="font-mono text-[8px] uppercase tracking-[0.24em] text-cream/65">
         {children}
       </h3>
-      <span className="h-px flex-1 bg-charcoal/10" aria-hidden="true" />
+      <span className="h-px flex-1 bg-cream/15" aria-hidden="true" />
       {count != null && (
-        <span className="font-mono text-[7.5px] tabular-nums text-charcoal/30">
+        <span className="font-mono text-[7.5px] tabular-nums text-cream/45">
           {String(count).padStart(2, '0')}
         </span>
       )}
@@ -125,22 +125,22 @@ function BowlLayout({ products, onOpen, onConfigure }) {
     <div className="space-y-5">
       <div
         data-reveal="item"
-        className="vf-glass-ticket flex flex-col gap-3 rounded-2xl border border-charcoal/10 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between"
+        className="vf-glass-ticket-menu flex flex-col gap-3 rounded-2xl border border-cream/15 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between"
       >
         <div className="flex items-center gap-2.5">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-terracotta/10 text-terracotta">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold/15 text-gold">
             <Flame size={14} aria-hidden="true" />
           </span>
           <div>
-            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal">
+            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-cream">
               Cinco decisiones, un bowl
             </p>
-            <p className="mt-0.5 text-[10px] leading-relaxed text-charcoal/55">
+            <p className="mt-0.5 text-[10px] leading-relaxed text-cream/65">
               Base · 3 acompañantes · 1 salsa. Toca un bowl para armarlo.
             </p>
           </div>
         </div>
-        <p className="flex items-start gap-1.5 font-mono text-[7px] uppercase leading-relaxed tracking-[0.08em] text-charcoal/40 sm:max-w-[16rem]">
+        <p className="flex items-start gap-1.5 font-mono text-[7px] uppercase leading-relaxed tracking-[0.08em] text-cream/50 sm:max-w-[16rem]">
           <AlertCircle size={9} className="mt-0.5 shrink-0" aria-hidden="true" />
           {PENDING_DATA.bowlExtraToppings.note}
         </p>
@@ -205,7 +205,7 @@ function ExtrasLayout({ products, onOpen, onConfigure }) {
     <div className="space-y-4">
       <div
         data-reveal="item"
-        className="vf-glass-ticket flex items-start gap-2.5 rounded-2xl border border-charcoal/10 px-4 py-3 text-[10px] leading-relaxed text-charcoal/55"
+        className="vf-glass-ticket-menu flex items-start gap-2.5 rounded-2xl border border-cream/15 px-4 py-3 text-[10px] leading-relaxed text-cream/65"
       >
         <AlertCircle size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
         <p>
@@ -245,13 +245,13 @@ function BarLayout({ products, onOpen, onConfigure }) {
   return (
     <div className="space-y-5">
       <CardGrid products={products} onOpen={onOpen} onConfigure={onConfigure} />
-      <div className="flex flex-col gap-3 border-t border-charcoal/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="flex items-center gap-2 font-mono text-[7.5px] uppercase tracking-[0.18em] text-charcoal/40">
+      <div className="flex flex-col gap-3 border-t border-cream/15 pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="flex items-center gap-2 font-mono text-[7.5px] uppercase tracking-[0.18em] text-cream/50">
           <Flame size={11} aria-hidden="true" /> Cócteles clásicos preparados al momento
         </p>
         <a
           href="#/carta/cocteles"
-          className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-terracotta/75 transition hover:text-terracotta"
+          className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-gold/85 transition hover:text-gold"
         >
           Ver cócteles de autor
           <ArrowUpRight size={11} aria-hidden="true" />

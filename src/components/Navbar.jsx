@@ -18,6 +18,8 @@ export default function Navbar({ route }) {
   const [open, setOpen] = useState(false)
   const activeId = ACTIVE_BY_ROUTE[route?.name] ?? 'menu'
   const isHome = route?.name === 'home'
+  const isMenu = route?.name === 'categories' || route?.name === 'category'
+  const isDark = isHome || isMenu
 
   useEffect(() => {
     let frame = 0
@@ -58,7 +60,7 @@ export default function Navbar({ route }) {
     <header className="fixed inset-x-0 top-3 z-[70] px-3 sm:top-4 sm:px-5">
       <div
         className={`group/bar relative mx-auto max-w-6xl rounded-[1.75rem] border backdrop-blur-2xl backdrop-saturate-150 transition-all duration-500 sm:rounded-full ${
-          isHome
+          isDark
             ? `shadow-[0_26px_70px_-30px_rgba(0,0,0,0.75)] ${
                 scrolled ? 'border-cream/25 bg-charcoal/45' : 'border-cream/25 bg-charcoal/30'
               }`
@@ -73,17 +75,17 @@ export default function Navbar({ route }) {
         >
           <span
             className={`absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent to-transparent ${
-              isHome ? 'via-white/55' : 'via-white/90'
+              isDark ? 'via-white/55' : 'via-white/90'
             }`}
           />
           <span
             className={`absolute -top-16 left-[18%] h-28 w-[46%] rounded-full blur-2xl ${
-              isHome ? 'bg-white/[0.09]' : 'bg-white/40'
+              isDark ? 'bg-white/[0.09]' : 'bg-white/40'
             }`}
           />
           <span
             className={`absolute inset-0 bg-gradient-to-b ${
-              isHome
+              isDark
                 ? 'from-white/[0.07] via-transparent to-white/[0.025]'
                 : 'from-white/25 via-transparent to-white/[0.08]'
             }`}
@@ -101,7 +103,7 @@ export default function Navbar({ route }) {
           >
             <span
               className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border transition-transform duration-500 group-hover:rotate-6 max-[339px]:hidden sm:h-10 sm:w-10 ${
-                isHome
+                isDark
                   ? 'border-cream/25 bg-cream shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]'
                   : 'border-charcoal/10 bg-ivory shadow-[0_2px_12px_rgba(23,22,20,0.12)]'
               }`}
@@ -117,14 +119,14 @@ export default function Navbar({ route }) {
             <span className="flex min-w-0 flex-col">
               <span
                 className={`truncate font-script text-[1.15rem] leading-none max-[374px]:text-[1.04rem] sm:text-[1.7rem] ${
-                  isHome ? 'text-cream' : 'text-terracotta'
+                  isDark ? 'text-cream' : 'text-terracotta'
                 }`}
               >
                 Vida &amp; Fuego
               </span>
               <span
                 className={`mt-0.5 font-mono text-[7px] uppercase leading-none tracking-[0.42em] sm:text-[7.5px] ${
-                  isHome ? 'text-cream/50' : 'text-charcoal/45'
+                  isDark ? 'text-cream/50' : 'text-charcoal/45'
                 }`}
               >
                 Restóbar
@@ -141,7 +143,7 @@ export default function Navbar({ route }) {
                     href={link.href}
                     aria-current={active ? 'page' : undefined}
                     className={`inline-flex h-9 items-center rounded-full px-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:px-4 ${
-                      isHome
+                      isDark
                         ? active
                           ? 'bg-cream/[0.14] text-cream shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]'
                           : 'text-cream/60 hover:bg-white/[0.08] hover:text-cream'
@@ -161,7 +163,7 @@ export default function Navbar({ route }) {
             <a
               href={`tel:+${SITE.whatsapp}`}
               className={`hidden h-10 items-center gap-2 rounded-full border px-3.5 font-mono text-[10px] tracking-[0.08em] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold xl:flex ${
-                isHome
+                isDark
                   ? 'border-cream/15 bg-white/[0.04] text-cream/65 hover:border-gold/40 hover:text-gold'
                   : 'border-charcoal/10 bg-white/35 text-charcoal/65 hover:border-terracotta/30 hover:text-terracotta'
               }`}
@@ -174,7 +176,7 @@ export default function Navbar({ route }) {
               type="button"
               onClick={() => cart.openCart('cart')}
               className={`relative inline-flex h-10 items-center gap-2 rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:px-4 ${
-                isHome
+                isDark
                   ? 'bg-cream px-3.5 text-charcoal shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] hover:bg-gold'
                   : 'bg-charcoal px-3.5 text-cream shadow-[0_6px_18px_-10px_rgba(23,22,20,0.65)] hover:bg-terracotta'
               }`}
@@ -188,10 +190,10 @@ export default function Navbar({ route }) {
               <span
                 className={`grid h-5 min-w-5 place-items-center rounded-full px-1 font-mono text-[9px] font-medium tabular-nums ${
                   cart.count > 0
-                    ? isHome
+                    ? isDark
                       ? 'bg-terracotta text-cream'
                       : 'bg-gold text-charcoal'
-                    : isHome
+                    : isDark
                       ? 'bg-charcoal/10 text-charcoal/55'
                       : 'bg-cream/15 text-cream/80'
                 }`}
@@ -205,7 +207,7 @@ export default function Navbar({ route }) {
               type="button"
               onClick={() => setOpen((value) => !value)}
               className={`grid h-10 w-10 place-items-center rounded-full border transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold md:hidden ${
-                isHome
+                isDark
                   ? 'border-cream/15 bg-white/[0.04] text-cream hover:border-gold/40 hover:text-gold'
                   : 'border-charcoal/10 bg-white/35 text-charcoal hover:border-terracotta/30 hover:text-terracotta'
               }`}
@@ -227,7 +229,7 @@ export default function Navbar({ route }) {
         >
           <div
             className={`border-t px-4 pb-4 pt-3 ${
-              isHome ? 'border-cream/10' : 'border-charcoal/10'
+              isDark ? 'border-cream/10' : 'border-charcoal/10'
             }`}
           >
             <ul className="grid grid-cols-2 gap-1.5">
@@ -241,7 +243,7 @@ export default function Navbar({ route }) {
                       tabIndex={open ? 0 : -1}
                       aria-current={active ? 'page' : undefined}
                       className={`flex h-11 items-center rounded-2xl px-4 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] transition ${
-                        isHome
+                        isDark
                           ? active
                             ? 'bg-cream text-terracotta'
                             : 'bg-white/[0.06] text-cream/70 hover:bg-white/[0.1] hover:text-cream'
@@ -258,7 +260,7 @@ export default function Navbar({ route }) {
             </ul>
             <div
               className={`mt-2 flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 ${
-                isHome
+                isDark
                   ? 'border-cream/10 bg-white/[0.06] text-cream'
                   : 'border-white/60 bg-white/35 text-charcoal'
               }`}
@@ -266,7 +268,7 @@ export default function Navbar({ route }) {
               <div>
                 <span
                   className={`block font-mono text-[7px] uppercase tracking-[0.28em] ${
-                    isHome ? 'text-cream/45' : 'text-charcoal/45'
+                    isDark ? 'text-cream/45' : 'text-charcoal/45'
                   }`}
                 >
                   Pedidos para llevar
@@ -284,7 +286,7 @@ export default function Navbar({ route }) {
                 onClick={() => setOpen(false)}
                 tabIndex={open ? 0 : -1}
                 className={`inline-flex h-9 items-center rounded-full px-4 font-sans text-[9px] font-semibold uppercase tracking-[0.16em] ${
-                  isHome ? 'bg-cream text-forest' : 'bg-terracotta text-cream'
+                  isDark ? 'bg-cream text-forest' : 'bg-terracotta text-cream'
                 }`}
               >
                 Ver la carta

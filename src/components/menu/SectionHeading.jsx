@@ -92,8 +92,8 @@ export const TONES = {
 }
 
 export default function SectionHeading({ category, index, className = '', titleId }) {
-  // La carta completa comparte el mismo lienzo crema.
-  const tone = TONES.cream
+  // La carta completa comparte el lienzo terracota con tipografía crema.
+  const tone = TONES.terracotta
   const number = String(index + 1).padStart(2, '0')
 
   return (
